@@ -24,6 +24,27 @@ def run_js(script, *files):
 
 
 class ExtensionEntry(unittest.TestCase):
+    RENEW = """
+    const calls = [], heard = {}, kept = {};
+    const on = name => ({addListener: fn => { heard[name] = fn; }});
+    const chrome = {
+      runtime: {getURL: p => 'ext:/' + p, getManifest: () => ({version: '1.0.0'}), reload: () => calls.push('reload'),
+        onMessage: on('message'), onInstalled: on('installed')},
+      action: {onClicked: on('click')},
+      tabs: {onRemoved: on('removed'), reload: async id => calls.push('tab ' + id)},
+      storage: {session: {get: async () => ({}), set: async () => {}, remove: async () => {}},
+        local: {get: async () => ({...kept}), set: async v => Object.assign(kept, v), remove: async k => { delete kept[k]; }}},
+    };
+    const fetch = async () => ({json: async () => ({version: '%s'})});
+    vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), {chrome, fetch});
+    heard.message({type: 'sm-ready'}, {tab: {id: 7}, frameId: 0, url: 'https://janitorai.com/chats/1'}, () => {});
+    setTimeout(async () => { await heard.installed(); await heard.installed(); console.log(JSON.stringify(calls)); }, 20);
+    """
+
+    def test_newer_files_in_the_folder_load_by_themselves(self):
+        self.assertEqual(run_js(self.RENEW % "1.0.1", "worker.js"), ["reload", "tab 7"])
+        self.assertEqual(run_js(self.RENEW % "1.0.0", "worker.js"), [])
+
     def test_manifest_installs_the_isolated_entry_and_toolbar(self):
         self.assertTrue((EXT / "manifest.json").is_file(), "missing MV3 entry")
         manifest = json.loads((EXT / "manifest.json").read_text(encoding="utf-8"))

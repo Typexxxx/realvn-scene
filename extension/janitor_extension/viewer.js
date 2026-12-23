@@ -1,4 +1,4 @@
-// REALVN Scene viewer 0.13.0. See the Janitor adapter for attribution.
+// REALVN Scene viewer 0.13.1. See the Janitor adapter for attribution.
 globalThis.smPlatform.start(() => {
   'use strict';
   const platform = globalThis.smPlatform;

@@ -6,7 +6,7 @@ The pictures are painted on your own PC by [ComfyUI](https://github.com/comfyano
 
 > **The desktop app is currently being made.** This repository holds the browser extension, the SillyTavern add-on and the picture node. See [The desktop app](#the-desktop-app-is-currently-being-made).
 
-This is a one-person hobby project at an early version (0.13.0). It is used on Windows 10 with an 8 GB NVIDIA card. Other setups are untested.
+This is a one-person hobby project at an early version (0.13.1). It is used on Windows 10 with an 8 GB NVIDIA card. Other setups are untested.
 
 ## What works today
 
@@ -114,14 +114,16 @@ Some browser tests need Google Chrome and are skipped without it. The last comma
 
 ## The desktop app is currently being made
 
-The next step is a Windows program that does not need a chat site. It is **not finished and not in this repository**. The plan:
+The next step is a Windows program that does not need a chat site. It is **not finished and not in this repository**. This much runs on my PC:
 
 - import a character card, and an AI plans and writes a story with chapters
 - ComfyUI paints the scenes and characters
 - your stories stand on a manga shelf, one volume each
-- a map to walk around, and side activities such as a casino and a stock market
+- the people speak, with voices made on the PC
+- a map to walk around, a phone, work, shops, chess, a casino and a stock market, and weather over all of it
+- characters exported on Janitor with this extension come onto the shelf by themselves, with their chat
 
-It will be added here when it is ready to try.
+Still to do: a new look, an installer, and replacing one GPL part so that it can be shared. It will be added here when it is ready to try.
 
 ## How it was built
 

@@ -37,5 +37,22 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   else if (message.type === 'sm-ready' && topJanitor) result = takeOpen(id).then(open => ({open}));
   else return;
   result.then(respond, error => respond({error: error.message}));
+  if (message.type === 'sm-ready') renew(id);
   return true;
+});
+
+// The files in the folder of an unpacked extension may be newer than what runs: then it loads itself again, and the page with it.
+async function renew(tab) {
+  try {
+    const {version} = await (await fetch(chrome.runtime.getURL('manifest.json'), {cache: 'no-store'})).json();
+    if (version === chrome.runtime.getManifest().version) return;
+    await chrome.storage.local.set({smRenew: tab});
+    chrome.runtime.reload();
+  } catch { /* it stays as it is */ }
+}
+chrome.runtime.onInstalled?.addListener(async () => {
+  const {smRenew} = await chrome.storage.local.get('smRenew');
+  if (smRenew === undefined) return;
+  await chrome.storage.local.remove('smRenew');
+  chrome.tabs.reload(smRenew).catch(() => {});
 });

@@ -78,8 +78,8 @@ class Package(unittest.TestCase):
     def test_new_name_and_version(self):
         ext = json.loads(self.files["janitor_extension/manifest.json"])
         addon = json.loads(self.files["addon/manifest.json"])
-        self.assertEqual((ext["name"], ext["version"]), ("REALVN Scene extension", "0.13.0"))
-        self.assertEqual((addon["display_name"], addon["version"]), ("REALVN Scene extension", "0.13.0"))
+        self.assertEqual((ext["name"], ext["version"]), ("REALVN Scene extension", "0.13.1"))
+        self.assertEqual((addon["display_name"], addon["version"]), ("REALVN Scene extension", "0.13.1"))
 
     def test_old_name_only_where_it_means_the_old_script_or_the_node(self):
         for name, text in self.files.items():
