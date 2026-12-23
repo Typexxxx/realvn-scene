@@ -1,0 +1,173 @@
+:root {
+  --ink: #10132a;
+  --line: #333968;
+  --text: #ece9f6;
+  --muted: #a6a8c8;
+  --rose: #f1a9c6;
+  --rose-hi: #f8c3d9;
+  --coral: #ff9d8e;
+  --well: #0a0c1d;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(90% 40% at 50% 0, #1d2148 0, transparent 100%), var(--ink);
+  color: var(--text);
+  font: 1rem/1.55 var(--sans);
+}
+a { color: var(--rose-hi); }
+.page {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem;
+}
+h1 {
+  margin: 0 0 1.5rem;
+  font: 400 clamp(2rem, 5vw, 3rem)/1.1 var(--serif);
+  letter-spacing: 0.01em;
+}
+h2 {
+  margin: 2rem 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font: 400 1.4rem/1.2 var(--serif);
+}
+ul { list-style: none; margin: 0; padding: 0; }
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1.5rem; }
+.top h1 { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.message { margin: 0 0 1rem; color: var(--rose-hi); }
+.message.err { color: var(--coral); }
+.message:empty { display: none; }
+
+/* The key form sits above everything, including a story that is open (the story panel is z-index 2147483000). */
+.key-form {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  background: rgba(16, 19, 42, 0.96);
+  border-bottom: 1px solid var(--rose);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+.key-form input {
+  min-width: 15rem;
+  padding: 0.5rem 0.7rem;
+  color: var(--text);
+  background: #0a0c1d;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font: inherit;
+}
+.go, .ghost {
+  padding: 0.5rem 1.4rem;
+  border-radius: 2px;
+  font: 600 1rem var(--serif);
+  cursor: pointer;
+}
+.go { color: #22112f; background: var(--rose); border: 0; }
+.go:hover { background: var(--rose-hi); }
+.ghost { color: var(--rose-hi); background: transparent; border: 1px solid var(--line); }
+.ghost:hover { border-color: var(--rose); }
+
+/* Story tiles: a cover picture over a dark caption, in rows. */
+#stories { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.1rem; margin-top: 1.25rem; }
+#stories .empty { grid-column: 1 / -1; }
+.story { position: relative; min-width: 0; }
+.row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  background: #0a0c1d;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.row:hover { border-color: var(--rose); transform: translateY(-2px); }
+.row:focus-visible, .go:focus-visible, .ghost:focus-visible, .key-form input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.art { position: relative; aspect-ratio: 16 / 10; background: #000; }
+.cover { display: block; width: 100%; height: 100%; object-fit: cover; }
+.art.plain {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.9rem;
+  background:
+    radial-gradient(70% 90% at 20% 110%, rgba(241, 169, 198, 0.35), transparent 70%),
+    linear-gradient(160deg, #1d2148, #2e2a5a 70%, #44325f);
+}
+.art.plain .name { font-size: 1.5rem; }
+.meta { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.7rem 0.9rem 0.85rem; }
+.name { font: 1.15rem/1.3 var(--serif); overflow-wrap: anywhere; }
+.people, .chapter { font-size: 0.92rem; }
+.people { color: var(--rose-hi); }
+.chapter { color: var(--text); font-style: italic; }
+.count, .when { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.empty { padding: 1.5rem 0.25rem; color: var(--muted); }
+.foot { margin-top: 2.5rem; color: var(--muted); font-size: 0.9rem; }
+
+/* A ghost button that is a link (the library's Lore link, the lore page's way back). */
+a.ghost { display: inline-block; text-decoration: none; }
+.lore-link { position: absolute; top: 0.5rem; right: 0.5rem; padding: 0.25rem 0.75rem; font-size: 0.9rem; background: rgba(16, 19, 42, 0.92); }
+
+/* Lore page: book settings, entry list, the bar that stays at the bottom. */
+.muted { margin: 0 0 1rem; color: var(--muted); }
+.field { display: block; margin: 0.75rem 0; }
+.field.inline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+.field-name { display: block; margin-bottom: 0.25rem; }
+.hint { color: var(--muted); font-size: 0.85rem; }
+.field input:not([type="checkbox"]), .field select, .field textarea {
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font: inherit;
+}
+.field textarea { display: block; width: 100%; resize: vertical; }
+.field input[type="number"] { width: 6rem; }
+.field input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--rose); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible, .entry > summary:focus-visible, .more > summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#entries { margin: 1rem 0; }
+#entries > li + li { margin-top: 0.5rem; }
+.entry { background: var(--well); border: 1px solid var(--line); border-radius: 3px; }
+.entry > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; padding: 0.75rem 1rem; cursor: pointer; }
+.entry[open] > summary { border-bottom: 1px solid var(--line); }
+.entry-name { font: 1.15rem/1.3 var(--serif); overflow-wrap: anywhere; }
+.entry-keys { flex: 1 1 10rem; color: var(--muted); overflow-wrap: anywhere; }
+.entry-state { color: var(--muted); font-size: 0.85rem; }
+.badge { padding: 0 0.5rem; color: #22112f; background: var(--rose); border-radius: 2px; font-size: 0.85rem; }
+.entry-form { padding: 0.25rem 1rem 1rem; }
+.more { margin: 0.75rem 0; }
+.more > summary { color: var(--rose-hi); cursor: pointer; }
+.lore-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+}
+.lore-bar .message { flex: 1 1 12rem; margin: 0; }

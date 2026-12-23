@@ -1,0 +1,13 @@
+/* REALVN Scene add-on: own CSS only. The stage/VN box styles come from scene_core.js. */
+.sm-st-tabs{display:flex;gap:6px;margin:6px 0}
+.sm-st-tabs button.sm-on{outline:1px solid currentColor}
+.sm-st-pane[hidden]{display:none}
+.sm-st-field{display:block;margin:4px 0}
+.sm-st-field input,.sm-st-field select{width:100%}
+.sm-st-row{display:flex;justify-content:space-between;gap:8px;padding:2px 6px;margin:2px 0;border-radius:4px}
+.sm-st-row.have{background:rgba(60,160,80,.25)}
+.sm-st-row.missing{background:rgba(200,60,60,.3)}
+.sm-st-row.check{background:rgba(128,128,128,.25)}
+.sm-st-row a{color:inherit;text-decoration:underline}
+/* VN mode, on request: hide ST's own chat and input (class set and removed by the add-on) */
+html.smx-hide-host #chat,html.smx-hide-host #form_sheld{display:none!important}

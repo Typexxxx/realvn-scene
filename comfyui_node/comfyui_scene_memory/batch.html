@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene Memory batches</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#14171e;color:#edf0f6}body{max-width:1040px;margin:2rem auto;padding:0 1rem}form,article{background:#202631;padding:1rem;border-radius:.7rem;margin:.75rem 0}label{display:inline-grid;gap:.35rem;margin:.3rem .6rem .3rem 0}input,select,textarea,button{font:inherit;padding:.45rem}textarea{width:100%;box-sizing:border-box}button{margin:.25rem;cursor:pointer}button:disabled{cursor:wait}a{color:#acd7fa}.wide{display:block}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}summary{cursor:pointer;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}img,video{display:block;max-height:320px;max-width:100%;margin:.5rem 0}#outputList{display:grid;gap:1rem}p{color:#b9c4d5}
+</style>
+<h1>Scene batches</h1>
+<p><a href="/scene-memory/writer">Writer and references</a> · <a href="/">ComfyUI</a> · <a href="/scene-memory/review">Rating gallery</a></p>
+<form id="create">
+  <label>Scene source<select id="mode"><option>AI</option><option>Jinja2</option></select></label>
+  <label>Model family<select id="family"></select></label>
+  <label>Render profile<select id="profile"></select></label>
+  <label>Scenes<input id="count" type="number" min="1" max="100" value="1" required></label>
+  <label>Maximum LoRAs<input id="limit" type="number" min="0" max="12" value="5" required></label>
+  <label>Variation<select id="variation"><option>Finish only</option><option>Off</option><option>Light + finish</option></select></label>
+  <label class="wide">Scene idea · optional for AI<textarea id="idea" maxlength="4000" rows="2"></textarea></label>
+  <button type="submit" value="render">Prepare and render</button>
+  <button type="submit" value="write">Prepare only</button>
+  <button type="submit" value="legacy">Import last legacy AI batch and render</button>
+</form>
+<div class="toolbar"><label>Saved batch<select id="batches"></select></label>
+<button id="pause">Pause after current scene</button><button id="resume">Resume</button><button id="render">Render prepared scenes</button>
+<button id="interrupt">Stop active render</button><button id="replay">Replay completed scenes</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="slots"></div>
+<section id="outputList" aria-label="Scene outputs"></section>
+<script>
+const field = id => document.getElementById(id);
+const endpoint = '/scene-memory/batches/api';
+let profiles = [], current = '', timer, generation = 0;
+const status = text => { field('status').textContent = text; };
+async function request(path, body) {
+  const response = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
+  if (!response.ok) throw Error(await response.text());
+  return response.json();
+}
+function option(value, name) {
+  const item=document.createElement('option'); item.value=value; item.textContent=name; return item;
+}
+function updateProfiles() {
+  field('profile').replaceChildren(option('', 'Automatic'),
+    ...profiles.filter(row=>row.family===field('family').value).map(row=>option(row.id, row.workflow_profile ? row.checkpoint : row.id)));
+}
+async function list() {
+  const data=await request(endpoint);
+  field('batches').replaceChildren(option('', 'Choose a batch'), ...data.batches.map(row=>option(row.id, row.created+' · '+row.id.slice(0,8))));
+  field('batches').value=current;
+}
+async function openBatch(id) {
+  current=id;
+  field('outputList').replaceChildren();
+  clearTimeout(timer);
+  generation++;
+  const url=new URL(location.href);
+  if(id) url.searchParams.set('id',id); else url.searchParams.delete('id');
+  history.replaceState(null,'',url);
+  await list();
+  if(id) await load(generation);
+  else {field('slots').replaceChildren(); status('Choose or prepare a batch.');}
+}
+function button(name, handler) {
+  const element=document.createElement('button');element.type='button';element.textContent=name;
+  element.onclick=async()=>{element.disabled=true;try{await handler();}catch(error){status(error.message);}finally{element.disabled=false;}};
+  return element;
+}
+async function action(name, number) {
+  if (!current) return;
+  const result=await request(endpoint+'/'+current,{action:name,number});
+  if (result.batch_id!==current) await openBatch(result.batch_id); else await load(generation);
+}
+async function showOutputs(number) {
+  const data=await request(endpoint+'/'+current+'/'+number+'/outputs');
+  field('outputList').replaceChildren();
+  for(const output of data.outputs) {
+    const file=output.file.replaceAll('\\','/');
+    const isVideo=file.endsWith('.mp4');
+    const media=document.createElement(isVideo?'video':'img');
+    const query=isVideo?{run:output.run,node:output.node}:{type:'output',subfolder:file.slice(0,file.lastIndexOf('/')),filename:file.split('/').pop()};
+    media.src=(isVideo?'/scene-memory/review/video?':'/view?')+new URLSearchParams(query);
+    if(isVideo) media.controls=true; else media.alt='Scene '+number;
+    const title=document.createElement('p');title.textContent='Scene '+number+' · '+file.split('/').pop();
+    const label=document.createElement('label');label.textContent='Rating';
+    const rating=document.createElement('select');rating.append(option('','Unrated'));
+    for(let i=1;i<=10;i++)rating.append(option(i,i));
+    rating.value=output.rating??'';
+    rating.onchange=async()=>{rating.disabled=true;try{await request('/scene-memory/review/rate',{
+      run:output.run,node:output.node,batch:output.batch,rating:rating.value?Number(rating.value):null});output.rating=rating.value;status('Rating saved.');}
+      catch(error){rating.value=output.rating??'';status(error.message);}finally{rating.disabled=false;}};
+    label.append(rating);field('outputList').append(title,media,label);
+  }
+  if(!data.outputs.length)status('No final output is recorded for this scene.');
+}
+async function load(version) {
+  clearTimeout(timer);
+  const batch=await request(endpoint+'/'+current);
+  if(version!==generation)return;
+  const counts={};
+  const list=field('slots');
+  const opened=new Set(Array.from(list.querySelectorAll('details[open]'),node=>node.dataset.number));
+  list.replaceChildren();
+  const labels={queued:'waiting to prepare',writing:'preparing',ready:'prepared',failed_write:'preparation failed',
+    rendering:'rendering',dispatching:'submitting',complete:'complete',failed_render:'render failed',uncertain:'needs review',skipped:'skipped'};
+  for(const slot of batch.slots) {
+    counts[slot.state]=(counts[slot.state]||0)+1;
+    const panel=document.createElement('details');panel.dataset.number=String(slot.number);panel.open=opened.has(panel.dataset.number);
+    const title=document.createElement('summary');title.textContent='Scene '+slot.number+' · '+labels[slot.state]+(slot.profile_id?' · '+slot.profile_id:'');panel.append(title);
+    const content=document.createElement('pre');content.textContent=[slot.prompt,slot.error,slot.attempt_id?'Attempt '+slot.attempt_id:''].filter(Boolean).join('\n\n');panel.append(content);
+    if(slot.state==='failed_write')panel.append(button('Retry preparation',()=>action('retry_write',slot.number)),button('Skip this scene',()=>action('skip_write',slot.number)));
+    if(slot.state==='failed_render')panel.append(button('Retry render',()=>action('retry_render',slot.number)));
+    if(slot.state==='uncertain')panel.append(button('Retry unresolved render',()=>action('retry_uncertain',slot.number)));
+    if(slot.attempt_id)panel.append(button('Show saved output and rating',()=>showOutputs(slot.number)));
+    const article=document.createElement('article');article.append(panel);list.append(article);
+  }
+  field('render').disabled=!(counts.ready&&batch.intent!=='render');
+  field('replay').disabled=!counts.complete;
+  field('pause').disabled=batch.intent==='paused';field('resume').disabled=batch.intent!=='paused';
+  field('interrupt').disabled=!(counts.rendering||counts.dispatching);
+  status([batch.intent==='paused'?'Paused':'',...Object.entries(counts).map(([key,count])=>count+' '+labels[key]),
+    counts.failed_write?'Retry or skip failed preparation before rendering.':'',batch.message].filter(Boolean).join(' · '));
+  if(counts.writing||counts.rendering||counts.dispatching||(batch.intent!=='paused'&&(counts.queued||(batch.intent==='render'&&counts.ready&&!counts.failed_write)))) {
+    timer=setTimeout(()=>load(version).catch(error=>status(error.message)),2000);
+  }
+}
+async function init() {
+  const data=await request('/scene-memory/writer/render-profiles');
+  profiles=data.profiles.filter(row=>row.enabled);
+  field('family').replaceChildren(...Array.from(new Set(profiles.map(row=>row.family)),name=>option(name,name)));
+  const params=new URLSearchParams(location.search);
+  if (profiles.some(row=>row.family===params.get('family'))) field('family').value=params.get('family');
+  updateProfiles();
+  if (profiles.some(row=>row.family===field('family').value && row.id===params.get('profile'))) field('profile').value=params.get('profile');
+  if (['AI','Jinja2'].includes(params.get('mode'))) field('mode').value=params.get('mode');
+  for (const [id,min,max] of [['count',1,100],['limit',0,12]]) {
+    const value=params.get(id);
+    if (value!==null && /^\d+$/.test(value) && Number(value)>=min && Number(value)<=max) field(id).value=value;
+  }
+  await openBatch(params.get('id')||'');
+}
+field('family').onchange=updateProfiles;
+field('batches').onchange=()=>openBatch(field('batches').value).catch(error=>status(error.message));
+for(const id of ['pause','resume','render','interrupt','replay'])field(id).onclick=()=>action(id).catch(error=>status(error.message));
+field('create').onsubmit=async event=>{
+  event.preventDefault();
+  const control=event.submitter;
+  control.disabled=true;
+  try {
+    const family=field('family').value;
+    const selected=profiles.find(row=>row.family===family);
+    const created=await request(endpoint,{mode:field('mode').value,family,modality:selected?.modality||'image',
+      locked:field('profile').value,count:Number(field('count').value),max_loras:Number(field('limit').value),
+      idea:field('idea').value,variation:field('variation').value,seed:crypto.getRandomValues(new Uint32Array(1))[0],
+      render:control.value!=='write',legacy:control.value==='legacy'});
+    await openBatch(created.batch_id);
+  }catch(error){status(error.message);}finally{control.disabled=false;}
+};
+init().catch(error=>status(error.message));
+</script>

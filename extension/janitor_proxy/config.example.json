@@ -1,0 +1,16 @@
+{
+  "proxy_key": "",
+  "openrouter_key": "",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "fallback_model": "google/gemma-4-31b-it:free",
+  "port": 8790,
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_output_dir": "",
+  "wait_limit_s": 60,
+  "writer_timeout_s": 300,
+  "background_jobs": true,
+  "image_ttl_s": 3600,
+  "test_image": "",
+  "record_dir": "",
+  "image_format": "markdown"
+}

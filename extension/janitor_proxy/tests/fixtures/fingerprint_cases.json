@@ -1,0 +1,11 @@
+[
+  {"text": "She smiles at you. \"Welcome back,\" she says.", "mark": "she smiles at you welcome back she says"},
+  {"text": "*She leans closer.* **Hi**", "mark": "she leans closer hi"},
+  {"text": "Hello there.\n\n![scene](https://h.example/img/abc)", "mark": "hello there"},
+  {"text": "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twentyone twentytwo twentythree twentyfour twentyfive twentysix", "mark": "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twentyone twentytwo twentythree twentyfour"},
+  {"text": "snake_case and don't—stop", "mark": "snake case and don t stop"},
+  {"text": "Café au lait", "mark": "café au lait"},
+  {"text": "ROOM 42, Floor 3", "mark": "room 42 floor 3"},
+  {"text": "  \n ", "mark": ""},
+  {"text": "こんにちは、世界", "mark": "こんにちは 世界"}
+]

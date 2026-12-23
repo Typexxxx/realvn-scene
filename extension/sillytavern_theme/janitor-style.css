@@ -1,0 +1,111 @@
+/* REALVN Scene chat theme: centred column, round avatars, rounded bubbles, side swipe arrows. */
+:root {
+  --smt-bg: #14161c;
+  --smt-panel: #1b1e26;
+  --smt-bubble-bot: #242833;
+  --smt-bubble-user: #2c3a52;
+  --smt-text: #e4e6ec;
+  --smt-muted: #8d93a3;
+  --smt-accent: #7aa7ff;
+  --smt-radius: 18px;
+  --smt-column: 800px;
+}
+
+body { background-color: var(--smt-bg); color: var(--smt-text); }
+
+/* Centred chat column */
+#sheld {
+  width: min(var(--smt-column), 100%);
+  max-width: var(--smt-column);
+  background-color: transparent;
+}
+/* Stays see-through so the scene add-on can paint its picture behind the messages. */
+#chat {
+  background-color: transparent;
+  backdrop-filter: none;
+  padding: 12px 56px 8px;
+  gap: 10px;
+}
+
+/* One row per message: avatar beside a bubble */
+.mes {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.mes[is_user="true"] { flex-direction: row-reverse; }
+
+.mes .avatar {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-top: 4px;
+}
+.mes .avatar img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--smt-panel);
+}
+
+.mes .mes_block {
+  flex: 0 1 auto;
+  max-width: calc(100% - 60px);
+  padding: 10px 16px 12px;
+  border-radius: var(--smt-radius);
+  border-top-left-radius: 6px;
+  background-color: var(--smt-bubble-bot);
+}
+.mes[is_user="true"] .mes_block {
+  border-top-left-radius: var(--smt-radius);
+  border-top-right-radius: 6px;
+  background-color: var(--smt-bubble-user);
+}
+.mes .name_text { color: var(--smt-accent); font-weight: 600; }
+.mes .ch_name { margin-bottom: 2px; }
+.mes_text {
+  color: var(--smt-text);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.mes_text em, .mes_text i { color: var(--smt-muted); }
+.mes .timestamp, .mes .mesIDDisplay { color: var(--smt-muted); }
+
+/* Swipe arrows sit at the bubble sides, not inside the text */
+.swipe_left, .swipe_right {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 50%;
+  background-color: var(--smt-panel);
+  color: var(--smt-text);
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+.swipe_left { left: -44px; right: auto; }
+.swipe_right { right: -44px; }
+.swipe_left:hover, .swipe_right:hover,
+.swipe_left:focus-visible, .swipe_right:focus-visible { opacity: 1; color: var(--smt-accent); }
+
+/* Input bar matches the column */
+#form_sheld, #send_form {
+  background-color: var(--smt-panel);
+  border-radius: var(--smt-radius);
+}
+#send_textarea { color: var(--smt-text); background-color: transparent; }
+
+@media (max-width: 700px) {
+  #chat { padding: 8px 12px; }
+  .swipe_left { left: 4px; }
+  .swipe_right { right: 4px; }
+  .mes .mes_block { max-width: calc(100% - 56px); }
+}

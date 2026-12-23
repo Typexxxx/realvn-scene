@@ -1,0 +1,41 @@
+{
+  "family": "Anima",
+  "modality": "image",
+  "stage": "",
+  "prompt_contract": "Lowercase illustration tags with sentences for precise spatial relationships.",
+  "negative": "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration",
+  "id": "anima-full",
+  "checkpoint": "anima-aesthetic-v1.1.safetensors",
+  "loader": "checkpoint",
+  "components": {
+    "checkpoints": "anima-aesthetic-v1.1.safetensors",
+    "text_encoders": "waiANIMA_v10Base10_txt.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "upscale_models": "4x-AnimeSharp.safetensors"
+  },
+  "template_sha256": "7715e430f050aecbd03ec06cf29a97626e12417dc150a70ce8a5fd3e9a4e45a0",
+  "smoke_prompt_id": "",
+  "bindings": {
+    "checkpoint": "210",
+    "positive": "1011",
+    "router": "1012",
+    "background_positive": "986",
+    "primary_sampler": "525",
+    "orientation": "939",
+    "steps": "470",
+    "cfg": "471",
+    "latent": "633",
+    "fixed_samplers": [
+      "246"
+    ],
+    "stages": {
+      "refine": "510",
+      "background": "710",
+      "detail": "534",
+      "seedvr2": "540"
+    }
+  },
+  "settings_source": "user/scene_memory/model_settings.json, then the request's render_settings",
+  "strengths_evidence": "Not validated: no smoke render with this checkpoint.",
+  "family_key": "anima"
+}

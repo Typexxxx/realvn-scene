@@ -1,0 +1,42 @@
+# Keys and settings of your own bridge: never commit these
+**/config.json
+!**/tests/fixtures/config.json
+*.env
+.env*
+image_tokens.json
+
+# Chats, characters and saves the bridge writes
+chat_state*
+*.sqlite3
+*.sqlite3-*
+*.db
+extension/janitor_proxy/captured*/
+extension/janitor_proxy/characters/
+extension/story_import/stories/
+*.bak
+
+# Builds, caches, logs
+dist/
+release/
+*.zip
+*.log
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+
+# Programs and models that are downloaded, not shipped
+*.exe
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.bin
+
+# Editor and AI tool folders
+.claude/
+.omx/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

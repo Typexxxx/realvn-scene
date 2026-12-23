@@ -1,0 +1,31 @@
+{
+  "script": [
+    {
+      "name": "Harbor",
+      "keys": [
+        "harbor"
+      ],
+      "content": "The harbor is sheltered by a stone breakwater.",
+      "constant": false,
+      "selective": true
+    },
+    {
+      "comment": "The tide clock",
+      "keywords": [
+        "tide clock",
+        "tide"
+      ],
+      "content": "The tide clock is mounted beside the chart table.",
+      "constant": false,
+      "selective": false
+    },
+    {
+      "title": "Fog signal",
+      "key": [
+        "fog signal"
+      ],
+      "content": "Two short blasts mark the entrance in heavy fog.",
+      "constant": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play</title>
+<link rel="stylesheet" href="/play/files/play.css">
+</head>
+<body>
+<form id="key-form" class="key-form" hidden>
+  <label for="key">Bridge key</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false">
+  <button type="submit" class="go">Save key</button>
+</form>
+
+<main id="library" class="page">
+  <header class="top">
+    <h1>Play</h1>
+    <div class="actions">
+      <button id="continue" type="button" class="go" hidden></button>
+      <button id="import" type="button" class="ghost">Import</button>
+      <input id="import-file" type="file" accept=".png,.json,.jsonl,.txt,.html" hidden>
+    </div>
+  </header>
+
+  <p id="message" class="message" role="status"></p>
+
+  <section aria-labelledby="stories-h">
+    <h2 id="stories-h">Your stories</h2>
+    <ul id="stories"></ul>
+  </section>
+
+  <footer class="foot">
+    <span id="import-link"></span>
+  </footer>
+</main>
+
+<script src="/play/files/core.js"></script>
+<script src="/play/files/home.js"></script>
+<script>startPlayPage().reload();</script>
+</body>
+</html>

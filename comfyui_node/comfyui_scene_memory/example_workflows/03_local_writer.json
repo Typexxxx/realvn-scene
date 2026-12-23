@@ -1,0 +1,274 @@
+{
+  "id": "b34e7a21-3195-428c-94fd-295c34824ce4",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "SceneMemoryBrief",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        335,
+        272
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "writer_brief",
+          "type": "STRING",
+          "links": [
+            1,
+            3
+          ]
+        },
+        {
+          "name": "examples_only",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "profile",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Choose model and idea",
+      "properties": {
+        "Node name for S&R": "SceneMemoryBrief"
+      },
+      "widgets_values": [
+        "An adult woman reading by a cafe window; describe outfit, pose, camera angle and lighting.",
+        "General still",
+        1,
+        "randomize",
+        30,
+        1,
+        "all profiles"
+      ],
+      "widgets_values_named": {
+        "idea": "An adult woman reading by a cafe window; describe outfit, pose, camera angle and lighting.",
+        "profile": "General still",
+        "seed": 1,
+        "control_after_generate": "randomize",
+        "memory_chance": 30,
+        "max_examples": 1,
+        "reference_scope": "all profiles"
+      }
+    },
+    {
+      "id": 2,
+      "type": "SceneMemoryOllama",
+      "pos": [
+        400,
+        0
+      ],
+      "size": [
+        310,
+        210
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "writer_brief",
+          "type": "STRING",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "response",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Local writer · set installed model",
+      "properties": {
+        "Node name for S&R": "SceneMemoryOllama"
+      },
+      "widgets_values": [
+        "qwen3.5:9b",
+        1,
+        "randomize",
+        "CPU only",
+        "5 minutes",
+        4096
+      ],
+      "widgets_values_named": {
+        "model": "qwen3.5:9b",
+        "seed": 1,
+        "control_after_generate": "randomize",
+        "device": "CPU only",
+        "residency": "5 minutes",
+        "context_tokens": 4096
+      }
+    },
+    {
+      "id": 3,
+      "type": "SceneMemoryRecord",
+      "pos": [
+        790,
+        0
+      ],
+      "size": [
+        290,
+        160
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "response",
+          "type": "STRING",
+          "link": 2
+        },
+        {
+          "name": "writer_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": 3
+        },
+        {
+          "name": "profile_from_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive_prompt",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "receipt_id",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Archive the response",
+      "properties": {
+        "Node name for S&R": "SceneMemoryRecord"
+      },
+      "widgets_values": [
+        "General still",
+        "learn automatically"
+      ],
+      "widgets_values_named": {
+        "profile": "General still",
+        "learning": "learn automatically"
+      }
+    },
+    {
+      "id": 4,
+      "type": "PreviewAny",
+      "pos": [
+        1130,
+        0
+      ],
+      "size": [
+        380,
+        190
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Positive prompt for the image or video encoder",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      1,
+      0,
+      3,
+      1,
+      "STRING"
+    ],
+    [
+      4,
+      1,
+      2,
+      3,
+      2,
+      "STRING"
+    ],
+    [
+      5,
+      3,
+      0,
+      4,
+      0,
+      "*"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.77,
+      "offset": [
+        70,
+        70
+      ]
+    },
+    "frontendVersion": "1.52.7"
+  },
+  "version": 0.4
+}

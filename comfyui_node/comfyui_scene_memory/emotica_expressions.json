@@ -1,0 +1,33 @@
+{
+  "source": "Emotica emotica_core/resources/expressions/natural_language.json, https://github.com/deepratna-awale/Emotica (main, 2026-12-04), MIT License, Copyright (c) 2023 Deepratna Awale",
+  "expressions": {
+    "admiration": "The person looks admiring.",
+    "amusement": "The person looks amused.",
+    "anger": "The person looks angry.",
+    "annoyance": "The person looks annoyed.",
+    "approval": "The person looks approving.",
+    "caring": "The person looks caring.",
+    "confusion": "The person looks confused.",
+    "curiosity": "The person looks curious.",
+    "desire": "The person looks full of longing.",
+    "disappointment": "The person looks disappointed.",
+    "disapproval": "The person looks disapproving.",
+    "disgust": "The person looks disgusted.",
+    "embarrassment": "The person looks shy and awkward.",
+    "excitement": "The person looks excited.",
+    "fear": "The person looks scared.",
+    "gratitude": "The person looks grateful.",
+    "grief": "The person looks grief-stricken.",
+    "joy": "The person looks happy.",
+    "love": "The person looks loving.",
+    "nervousness": "The person looks nervous.",
+    "neutral": "The person looks calm and neutral.",
+    "optimism": "The person looks hopeful.",
+    "pride": "The person looks proud.",
+    "realization": "The person looks like they just realized something.",
+    "relief": "The person looks relieved.",
+    "remorse": "The person looks remorseful.",
+    "sadness": "The person looks sad.",
+    "surprise": "The person looks surprised."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "REALVN Scene Civitai Badges",
+  "version": "0.2.2",
+  "description": "Shows on Civitai tiles what each picture shares: prompt, metadata, checkpoint, LoRAs and base model.",
+  "host_permissions": [
+    "https://civitai.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://civitai.com/*",
+        "https://www.civitai.com/*",
+        "https://civitai.red/*",
+        "https://www.civitai.red/*",
+        "https://civitai.green/*",
+        "https://www.civitai.green/*"
+      ],
+      "run_at": "document_idle",
+      "js": [
+        "civitai_core.js",
+        "civitai.js"
+      ],
+      "css": [
+        "civitai.css"
+      ]
+    }
+  ]
+}

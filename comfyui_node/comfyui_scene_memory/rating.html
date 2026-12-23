@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene Memory Ratings</title>
+<style>
+body{font:16px system-ui;background:#16191f;color:#edf0f6;margin:2rem} a{color:#aad4fa} button,select{font:inherit;padding:.4em}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem}h1{font-size:1.5rem;margin:0}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:1rem}
+article{background:#242934;padding:.8rem;border-radius:8px;overflow-wrap:anywhere}img,video{width:100%;height:230px;object-fit:contain;background:#101215}
+[role=status]{margin-left:.5rem}button[aria-pressed=true]{background:#aad4fa;color:#16191f}
+p{margin:.5em 0}details{margin:.85rem 0}footer{margin-top:1rem;display:flex;gap:.5rem}label{cursor:pointer}
+</style>
+<header><h1>Scene Memory Ratings</h1><a href="/scene-memory/writer">Prompt rehearsal</a><label><input id="rated" type="checkbox"> Include rated</label>
+<label><input id="stages" type="checkbox"> Include intermediate images</label><button id="refresh">Refresh</button>
+<span id="status" role="status"></span></header>
+<main id="cards"></main>
+<footer><button id="prev">Previous</button><button id="next">Next</button></footer>
+<script src="/scene-memory/review/rating-buttons.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+const element = (tag, text) => { const node = document.createElement(tag); node.textContent = text ?? ''; return node; };
+let page = 0, revision = 0;
+async function load() {
+  const request = ++revision;
+  byId('status').textContent = 'Loading…';
+  try {
+    const params = new URLSearchParams({page, rated: +byId('rated').checked, stages: +byId('stages').checked});
+    const resp = await fetch('/scene-memory/review/outputs?' + params);
+    if (!resp.ok) throw Error(resp.status);
+    const data = await resp.json();
+    if (request !== revision) return;
+    byId('cards').replaceChildren(...data.map(card));
+    byId('prev').disabled = page === 0;
+    byId('next').disabled = data.length < 48;
+    byId('status').textContent = data.length ? `Page ${page+1}` : 'No images on this page.';
+  } catch { byId('status').textContent = 'Could not load ratings.'; }
+}
+function card(row) {
+  const article = element('article');
+  const link = element('a'); link.href = row.url; link.target = '_blank'; link.rel = 'noopener';
+  let media;
+  if (row.media === 'video') {
+    media = element('video'); media.src = row.url; media.controls = true; media.preload = 'metadata';
+    media.setAttribute('aria-label', 'Generated video');
+  } else {
+    const image = element('img'); image.alt = 'Generated image'; image.src = row.url; image.loading = 'lazy'; link.append(image);
+    media = link;
+  }
+  const info = element('details'); info.append(element('summary','Prompt and LoRA stack'),element('p',row.effective));
+  for (const lora of row.stack) {
+    const adapter = element('p',`${lora.file} · model ${lora.model_strength} · encoder ${lora.clip_strength} · ${lora.matches.join(', ')} `);
+    const preview = element('a', 'Adapter preview');
+    preview.href = '/scene-memory/review/adapter-preview?' + new URLSearchParams({file:lora.file});
+    preview.target = '_blank'; preview.rel = 'noopener'; adapter.append(preview); info.append(adapter);
+  }
+  if (!row.stack.length) info.append(element('p','Base model only'));
+  info.append(element('p',`Run ${row.run} · ${row.media ?? 'image'} ${row.batch + 1}`));
+  const rate = element('p');
+  SceneMemoryRating.mount(rate, {image_name:row.image_name, subfolder:row.subfolder, rating:row.rating});
+  article.append(media,info,rate); return article;
+}
+byId('refresh').onclick = load;
+for (const id of ['rated','stages']) byId(id).onchange = () => { page = 0; load(); };
+byId('prev').onclick = () => { page--; load(); };
+byId('next').onclick = () => { page++; load(); };
+load();
+</script>

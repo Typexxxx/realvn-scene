@@ -1,0 +1,447 @@
+{
+  "id": "edc23478-0526-4ba2-937f-8688baea9216",
+  "revision": 0,
+  "last_node_id": 8,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        335,
+        215
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Example 1",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "{\n  \"prompt\": \"Mara, an adult commuter, sits beside the ferry window and folds a transit map. In the amber cabin light, the glass shows a crescent of fog.\",\n  \"scene\": \"Mara, an adult commuter, sits beside the ferry window and folds a transit map. In the amber cabin light, the glass shows a crescent of fog.\",\n  \"contexts\": [\n    \"night ferry commute\"\n  ],\n  \"aspects\": {\n    \"character\": \"Mara\",\n    \"pose\": \"sits\",\n    \"setting\": \"ferry window\",\n    \"action\": \"folds a transit map\",\n    \"lighting\": \"amber cabin light\",\n    \"window_detail\": \"a crescent of fog\"\n  }\n}"
+      ],
+      "widgets_values_named": {
+        "value": "{\n  \"prompt\": \"Mara, an adult commuter, sits beside the ferry window and folds a transit map. In the amber cabin light, the glass shows a crescent of fog.\",\n  \"scene\": \"Mara, an adult commuter, sits beside the ferry window and folds a transit map. In the amber cabin light, the glass shows a crescent of fog.\",\n  \"contexts\": [\n    \"night ferry commute\"\n  ],\n  \"aspects\": {\n    \"character\": \"Mara\",\n    \"pose\": \"sits\",\n    \"setting\": \"ferry window\",\n    \"action\": \"folds a transit map\",\n    \"lighting\": \"amber cabin light\",\n    \"window_detail\": \"a crescent of fog\"\n  }\n}"
+      }
+    },
+    {
+      "id": 2,
+      "type": "SceneMemoryRecord",
+      "pos": [
+        400,
+        0
+      ],
+      "size": [
+        290,
+        160
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "response",
+          "type": "STRING",
+          "link": 1
+        },
+        {
+          "name": "writer_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "profile_from_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive_prompt",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "receipt_id",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Archive the response",
+      "properties": {
+        "Node name for S&R": "SceneMemoryRecord"
+      },
+      "widgets_values": [
+        "General still",
+        "learn automatically"
+      ],
+      "widgets_values_named": {
+        "profile": "General still",
+        "learning": "learn automatically"
+      }
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        0,
+        240
+      ],
+      "size": [
+        335,
+        215
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Example 2",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "{\n  \"prompt\": \"Elias, an adult commuter, sits beside the ferry window and balances a paper cup. In the blue window light, the glass shows a lattice of salt.\",\n  \"scene\": \"Elias, an adult commuter, sits beside the ferry window and balances a paper cup. In the blue window light, the glass shows a lattice of salt.\",\n  \"contexts\": [\n    \"night ferry commute\"\n  ],\n  \"aspects\": {\n    \"character\": \"Elias\",\n    \"pose\": \"sits\",\n    \"setting\": \"ferry window\",\n    \"action\": \"balances a paper cup\",\n    \"lighting\": \"blue window light\",\n    \"window_detail\": \"a lattice of salt\"\n  }\n}"
+      ],
+      "widgets_values_named": {
+        "value": "{\n  \"prompt\": \"Elias, an adult commuter, sits beside the ferry window and balances a paper cup. In the blue window light, the glass shows a lattice of salt.\",\n  \"scene\": \"Elias, an adult commuter, sits beside the ferry window and balances a paper cup. In the blue window light, the glass shows a lattice of salt.\",\n  \"contexts\": [\n    \"night ferry commute\"\n  ],\n  \"aspects\": {\n    \"character\": \"Elias\",\n    \"pose\": \"sits\",\n    \"setting\": \"ferry window\",\n    \"action\": \"balances a paper cup\",\n    \"lighting\": \"blue window light\",\n    \"window_detail\": \"a lattice of salt\"\n  }\n}"
+      }
+    },
+    {
+      "id": 4,
+      "type": "SceneMemoryRecord",
+      "pos": [
+        400,
+        240
+      ],
+      "size": [
+        290,
+        160
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "response",
+          "type": "STRING",
+          "link": 2
+        },
+        {
+          "name": "writer_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "profile_from_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive_prompt",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "receipt_id",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Archive the response",
+      "properties": {
+        "Node name for S&R": "SceneMemoryRecord"
+      },
+      "widgets_values": [
+        "General still",
+        "learn automatically"
+      ],
+      "widgets_values_named": {
+        "profile": "General still",
+        "learning": "learn automatically"
+      }
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        0,
+        480
+      ],
+      "size": [
+        335,
+        215
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Example 3",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "{\n  \"prompt\": \"June, an adult commuter, sits beside the ferry window and buttons a wool coat. In the amber cabin light, the glass shows a lattice of salt.\",\n  \"scene\": \"June, an adult commuter, sits beside the ferry window and buttons a wool coat. In the amber cabin light, the glass shows a lattice of salt.\",\n  \"contexts\": [\n    \"night ferry commute\"\n  ],\n  \"aspects\": {\n    \"character\": \"June\",\n    \"pose\": \"sits\",\n    \"setting\": \"ferry window\",\n    \"action\": \"buttons a wool coat\",\n    \"lighting\": \"amber cabin light\",\n    \"window_detail\": \"a lattice of salt\"\n  }\n}"
+      ],
+      "widgets_values_named": {
+        "value": "{\n  \"prompt\": \"June, an adult commuter, sits beside the ferry window and buttons a wool coat. In the amber cabin light, the glass shows a lattice of salt.\",\n  \"scene\": \"June, an adult commuter, sits beside the ferry window and buttons a wool coat. In the amber cabin light, the glass shows a lattice of salt.\",\n  \"contexts\": [\n    \"night ferry commute\"\n  ],\n  \"aspects\": {\n    \"character\": \"June\",\n    \"pose\": \"sits\",\n    \"setting\": \"ferry window\",\n    \"action\": \"buttons a wool coat\",\n    \"lighting\": \"amber cabin light\",\n    \"window_detail\": \"a lattice of salt\"\n  }\n}"
+      }
+    },
+    {
+      "id": 6,
+      "type": "SceneMemoryRecord",
+      "pos": [
+        400,
+        480
+      ],
+      "size": [
+        290,
+        160
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "response",
+          "type": "STRING",
+          "link": 3
+        },
+        {
+          "name": "writer_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "profile_from_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive_prompt",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "receipt_id",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Archive the response",
+      "properties": {
+        "Node name for S&R": "SceneMemoryRecord"
+      },
+      "widgets_values": [
+        "General still",
+        "learn automatically"
+      ],
+      "widgets_values_named": {
+        "profile": "General still",
+        "learning": "learn automatically"
+      }
+    },
+    {
+      "id": 7,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        0,
+        720
+      ],
+      "size": [
+        335,
+        215
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Example 4",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "{\n  \"prompt\": \"Ren, an adult commuter, sits beside the ferry window and winds a wristwatch. In the blue window light, the glass shows a crescent of fog.\",\n  \"scene\": \"Ren, an adult commuter, sits beside the ferry window and winds a wristwatch. In the blue window light, the glass shows a crescent of fog.\",\n  \"contexts\": [\n    \"night ferry commute\"\n  ],\n  \"aspects\": {\n    \"character\": \"Ren\",\n    \"pose\": \"sits\",\n    \"setting\": \"ferry window\",\n    \"action\": \"winds a wristwatch\",\n    \"lighting\": \"blue window light\",\n    \"window_detail\": \"a crescent of fog\"\n  }\n}"
+      ],
+      "widgets_values_named": {
+        "value": "{\n  \"prompt\": \"Ren, an adult commuter, sits beside the ferry window and winds a wristwatch. In the blue window light, the glass shows a crescent of fog.\",\n  \"scene\": \"Ren, an adult commuter, sits beside the ferry window and winds a wristwatch. In the blue window light, the glass shows a crescent of fog.\",\n  \"contexts\": [\n    \"night ferry commute\"\n  ],\n  \"aspects\": {\n    \"character\": \"Ren\",\n    \"pose\": \"sits\",\n    \"setting\": \"ferry window\",\n    \"action\": \"winds a wristwatch\",\n    \"lighting\": \"blue window light\",\n    \"window_detail\": \"a crescent of fog\"\n  }\n}"
+      }
+    },
+    {
+      "id": 8,
+      "type": "SceneMemoryRecord",
+      "pos": [
+        400,
+        720
+      ],
+      "size": [
+        290,
+        160
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "response",
+          "type": "STRING",
+          "link": 4
+        },
+        {
+          "name": "writer_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "profile_from_brief",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive_prompt",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "receipt_id",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Archive the response",
+      "properties": {
+        "Node name for S&R": "SceneMemoryRecord"
+      },
+      "widgets_values": [
+        "General still",
+        "learn automatically"
+      ],
+      "widgets_values_named": {
+        "profile": "General still",
+        "learning": "learn automatically"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      5,
+      0,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.77,
+      "offset": [
+        70,
+        70
+      ]
+    },
+    "frontendVersion": "1.52.7"
+  },
+  "version": 0.4
+}

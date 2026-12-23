@@ -1,0 +1,34 @@
+{
+  "family": "MOSS-Image",
+  "family_key": "moss",
+  "modality": "image",
+  "stage": "",
+  "prompt_contract": "Natural-language prose describing the finished image; no tags.",
+  "negative": "",
+  "id": "moss-full",
+  "checkpoint": "moss-image.safetensors",
+  "loader": "unet",
+  "components": {
+    "diffusion_models": "moss-image.safetensors",
+    "text_encoders": "qwen3.5_9b_w4a8_gptq.safetensors",
+    "vae": "flux2-vae_small.safetensors"
+  },
+  "template_sha256": "49033f434a1e982187df1f21df8eefb17626e8e13adc609c106b8b30d2bb63a4",
+  "smoke_prompt_id": "",
+  "bindings": {
+    "checkpoint": "210",
+    "positive": "1011",
+    "router": "1012",
+    "primary_sampler": "525",
+    "steps": "470",
+    "cfg": "471",
+    "latent": "633",
+    "fixed_samplers": [],
+    "stages": {
+      "refine": "510",
+      "detail": "534"
+    }
+  },
+  "settings_source": "user/scene_memory/model_settings.json, then the request's render_settings",
+  "strengths_evidence": "Not validated: no smoke render with this checkpoint. Needs ComfyUI 0.42 or later."
+}

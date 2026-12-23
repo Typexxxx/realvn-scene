@@ -1,0 +1,31 @@
+{
+  "id": "anima-baseline",
+  "family": "Anima",
+  "modality": "image",
+  "checkpoint": "anima-aesthetic-v1.1.safetensors",
+  "stage": "",
+  "components": {
+    "checkpoints": "anima-aesthetic-v1.1.safetensors",
+    "text_encoders": "waiANIMA_v10Base10_txt.safetensors",
+    "vae": "qwen_image_vae.safetensors"
+  },
+  "template_sha256": "16466ed328e9338c2bb722d77510020878a90dc8af65849441769d5450b09a27",
+  "smoke_prompt_id": "6a192946-092b-41ec-abfa-d8b78d704d40",
+  "prompt_contract": "Lowercase illustration tags with sentences for precise spatial relationships.",
+  "negative": "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration",
+  "bindings": {
+    "checkpoint": "210",
+    "positive": "1011",
+    "router": "1012",
+    "background_positive": "986",
+    "primary_sampler": "525",
+    "orientation": "939"
+  },
+  "strengths_evidence": "Actual component loading, three-step Anima smoke render and native adapter application. Comparative scene strengths remain unmeasured.",
+  "component_hashes": {
+    "checkpoints": "3c1868387a3a1ff504bbb87c33678321965ead381fcf87afbd0264daa600c082",
+    "text_encoders": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+    "vae": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
+  },
+  "family_key": "anima"
+}

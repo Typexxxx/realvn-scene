@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lore</title>
+<link rel="stylesheet" href="/play/files/play.css">
+</head>
+<body>
+<form id="key-form" class="key-form" hidden>
+  <label for="key">Bridge key</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false">
+  <button type="submit" class="go">Save key</button>
+</form>
+
+<main id="lore" class="page">
+  <header class="top">
+    <h1>Lore</h1>
+    <div class="actions">
+      <a href="/play" class="ghost">Your stories</a>
+    </div>
+  </header>
+  <p id="story-name" class="muted"></p>
+
+  <section aria-labelledby="book-h">
+    <h2 id="book-h">Book settings</h2>
+    <label class="field inline">Look at the last <input id="scan-depth" type="number" min="0" step="1"> messages for these words</label>
+    <label class="field inline"><input id="recursive" type="checkbox"> An entry that fires can bring other entries in</label>
+    <p id="budget" class="muted"></p>
+  </section>
+
+  <section aria-labelledby="entries-h">
+    <h2 id="entries-h">Entries</h2>
+    <ul id="entries"></ul>
+  </section>
+
+  <div class="lore-bar">
+    <button id="add" type="button" class="ghost">Add entry</button>
+    <button id="save" type="button" class="go">Save</button>
+    <p id="message" class="message" role="status"></p>
+  </div>
+</main>
+
+<script src="/play/files/home.js"></script>
+<script src="/play/files/lore.js"></script>
+<script>startLorePage().reload();</script>
+</body>
+</html>

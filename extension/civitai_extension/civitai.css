@@ -1,0 +1,23 @@
+/* REALVN Scene badges on Civitai tiles. Ink and paper, vermilion for the action, gold for thin rules. */
+.sm-cv-anchor { position: relative; }
+.sm-cv {
+  position: absolute; top: 4px; left: 4px; z-index: 5; box-sizing: border-box;
+  display: flex; flex-wrap: wrap; align-items: stretch; max-width: calc(100% - 48px);
+  font: 11px/1.25 Consolas, "DejaVu Sans Mono", monospace; color: #efe6d6;
+  background: rgba(20, 17, 15, 0.92); border-left: 2px solid #e0452b;
+}
+.sm-cv-info { display: contents; }
+.sm-cv-chip { padding: 2px 6px; border-right: 1px solid #c9a45c; white-space: nowrap; }
+.sm-cv-chip:empty { display: none; }
+.sm-cv-no { color: #ff7b63; }
+.sm-cv-hot { color: #14110f; background: #c9a45c; }
+.sm-cv-btn {
+  all: unset; box-sizing: border-box; cursor: pointer; padding: 2px 6px; white-space: nowrap;
+  font: inherit; color: #14110f; background: #efe6d6; border-right: 1px solid #14110f;
+}
+.sm-cv-btn:hover, .sm-cv-btn:focus-visible { color: #14110f; background: #e0452b; }
+.sm-cv-btn:focus-visible { outline: 2px solid #efe6d6; outline-offset: -4px; }
+.sm-cv-full { outline: 2px solid #3f8a54; outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sm-cv-btn { transition: background-color 120ms linear; }
+}

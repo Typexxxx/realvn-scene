@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene Memory model cards</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#151a21;color:#e8eff6}
+body{max-width:1220px;margin:2rem auto;padding:0 1rem}a{color:#93dcdf}
+h1,h2,h3{line-height:1.2}p{line-height:1.5}small{color:#b4c3d1}
+main{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:1.5rem}
+aside,article{background:#202832;border:1px solid #3d4d60;border-radius:.65rem;padding:1rem}
+button,input,textarea,select{font:inherit;color:inherit;background:#141b23;border:1px solid #637591;border-radius:.3rem;padding:.45rem}
+button{cursor:pointer}button:focus,button[aria-current=true],a:focus{outline:2px solid #92e2d9}
+aside button{display:block;text-align:left;width:100%;margin:.4rem 0}
+button:disabled{opacity:.5;cursor:wait}label{display:block;margin:.9rem 0 .3rem}
+textarea,select,input{width:100%;box-sizing:border-box}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,160px));gap:.8rem}
+figure{margin:0;min-width:0}img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:.3rem;background:#111}
+figcaption{font-size:.82rem;margin-top:.25rem}section{margin-top:1rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}#message{color:#dfdd9b}
+@media(max-width:680px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><a href="/scene-memory/writer">Back to Writer</a></nav>
+<h1>Model cards</h1>
+<p>Review the pilot evidence and update any field. Saved human edits stay in place when analysis is retried.</p>
+<p id="summary" role="status">Loading cards…</p>
+<p id="message" role="status"></p>
+<main><aside aria-label="Pilot cards" id="list"></aside><article id="card"><p>Choose a card to review.</p></article></main>
+<script>
+const base='/scene-memory/writer/cards/api';
+const listFields=['trained_words','tags'];
+const list=document.getElementById('list');
+const card=document.getElementById('card');
+const message=document.getElementById('message');
+const fragment=location.hash.slice(1);
+let chosen=/^[1-9][0-9]{0,10}$/.test(fragment)?Number(fragment):undefined, shape, latest, dirty=false;
+function el(tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;}
+async function api(path='',body){
+  const response=await fetch(base+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!response.ok)throw new Error(await response.text());
+  return response.json();
+}
+function evidence(item,area,name){return base+'/'+item.id+'/evidence/'+area+'/'+name;}
+function pictures(item,area,rows){
+  const gallery=el('div');gallery.className='gallery';
+  for(const [name,label] of rows){
+    const figure=el('figure'),a=el('a'),img=el('img');a.href=evidence(item,area,name);img.src=a.href;img.alt=label;a.append(img);
+    a.target='_blank';a.rel='noopener';figure.append(a,el('figcaption',label));gallery.append(figure);
+  }
+  return gallery;
+}
+function show(item) {
+  latest=item;dirty=false;
+  card.replaceChildren(el('h2',item.name),el('p','#'+item.id+' · '+item.status+' · '+(item.stage||'waiting')));
+  if(item.error)card.append(el('p',item.error));
+  if(item.conflict){
+    const observed=item.consensus?.type;
+    const note=observed&&observed!==item.role_hint
+      ? 'Review the role. The pilot labels this '+item.role_hint+' and the preview classifier suggested '+observed+'.'
+      : 'Review the evidence mismatch before using this card for training.';
+    card.append(el('p',note));
+  }
+  const form=el('form'), controls={};
+  for(const name of shape.editable){
+    const label=el('label',name.replaceAll('_',' ')), current=item.fields[name];
+    const values=name==='type'?shape.types:name==='style_family'?shape.style_families:null;
+    const lines=listFields.includes(name);
+    const input=el(values?'select':lines||name==='description'?'textarea':'input');
+    input.id='edit-'+name;label.htmlFor=input.id;
+    if(values){for(const value of values)input.append(new Option(value,value));}
+    if(name==='description')input.rows=4;
+    if(lines)input.rows=Math.max(2,Math.min(8,current?.value?.length??0));
+    // A text input strips line breaks, so list values go straight into a textarea.
+    input.value=Array.isArray(current?.value)?current.value.join('\n'):current?.value??(values?'unknown':'');
+    controls[name]={input,original:input.value};input.oninput=()=>dirty=true;
+    form.append(label,input,el('small',current?current.tier+' · confidence '+current.confidence.toFixed(2):'Evidence pending'));
+  }
+  const action=el('div');action.className='actions';
+  const save=el('button','Save human edits');action.append(save);
+  if(item.status==='partial'||(item.status==='review'&&item.sources?.incomplete)){
+    const retry=el('button','Resume evidence');retry.type='button';
+    retry.onclick=async()=>{try{await api('/'+item.id+'/retry',{});dirty=false;await refresh();}catch(err){message.textContent=err.message;}};
+    action.append(retry);
+  }
+  form.append(action);
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    const fields={};
+    for(const [name,{input,original}] of Object.entries(controls))if(input.value!==original)
+      fields[name]=listFields.includes(name)?input.value.split(/\n/).map(v=>v.trim()).filter(Boolean):input.value;
+    if(!Object.keys(fields).length){message.textContent='Change a field before saving.';return;}
+    try{const saved=await api('/'+item.id+'/review',{revision:item.review_revision,fields});show(saved);message.textContent='Human edits saved.';}
+    catch(err){message.textContent=err.message;}
+  };
+  card.append(form);
+  const links=el('div');links.className='actions';
+  for(const name of ['description.md','card.json','page.txt','log.txt']){
+    const a=el('a',name);a.href=evidence(item,'card',name);a.target='_blank';a.rel='noopener';links.append(a);
+  }
+  card.append(links);
+  const preview=el('section');
+  preview.append(el('h3','Source previews'),el('p','Civitai '+(item.sources?.page_status||'pending')+' · '+(item.sources?.previews.length||0)+' accepted previews.'+(item.sources?.incomplete?' Some downloads failed; resume evidence to try again.':'')));
+  if(item.sources?.previews.length)preview.append(pictures(item,'previews',item.sources.previews.map((p,i)=>[p.file,'Preview '+(i+1)])));
+  if(item.consensus?.traits?.length)preview.append(el('p','Majority observations · '+item.consensus.traits.join(', ')));
+  card.append(preview);
+  if(item.pairs?.length){
+    const section=el('section');section.append(el('h3','Matched render pairs'));
+    for(const pair of item.pairs){
+      section.append(pictures(item,'ab',[[pair.pair+'-a.png','A · Baseline'],[pair.pair+'-b.png','B · With this LoRA']]),
+                     el('p',pair.difference),el('small',pair.uncertainty));
+    }
+    card.append(section);
+  }
+}
+async function refresh(){
+  try{
+    const data=await api();shape=data;
+    const ready=data.cards.filter(item=>item.category==='loras'&&item.status==='review').length;
+    document.getElementById('summary').textContent=ready+' of 10 LoRA cards ready for review';
+    list.replaceChildren();
+    for(const item of data.cards){
+      const button=el('button','#'+item.id+' · '+item.name+' · '+item.status);
+      button.setAttribute('aria-current',String(chosen===item.id));
+      button.onclick=()=>{chosen=item.id;history.replaceState(null,'','#'+chosen);show(item);for(const row of list.children)row.setAttribute('aria-current',String(row===button));};
+      list.append(button);
+    }
+    const updated=data.cards.find(item=>item.id===chosen);
+    if(updated&&!dirty&&JSON.stringify(latest)!==JSON.stringify(updated))show(updated);
+  }catch(err){message.textContent=err.message;}
+}
+refresh();setInterval(refresh,5000);
+</script>
+</body>
+</html>
+

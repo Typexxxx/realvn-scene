@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene Memory Writer</title>
+<link rel="stylesheet" href="/loras_static/css/components/card.css">
+<style>
+:root{color-scheme:dark;font:15px system-ui;color:#edf0f6;background:#14171e}body{max-width:1120px;margin:2rem auto;padding:0 1rem}h1{margin-bottom:.25rem}p{color:#b9c4d5}main{display:grid;grid-template-columns:1fr 1fr;gap:1rem}section{background:#202631;padding:1rem;border-radius:.7rem}label{display:block;margin:.7rem 0 .25rem}textarea{display:block;width:100%;box-sizing:border-box;resize:vertical}textarea,button,input,select{font:inherit;padding:.5rem}button{cursor:pointer;margin:.6rem .3rem .2rem 0}button:disabled{cursor:wait}#status{min-height:1.4em}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#acd7fa}@media(max-width:750px){main{grid-template-columns:1fr}}
+
+:root{background:#10171d;color:#f2f7f8}body{max-width:1180px}h1{font-size:2.15rem}h2{margin:.1rem 0 .7rem}section{background:#1a252e;border:1px solid #354552;padding:1.15rem}nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 1.4rem}nav a,button{padding:.55rem .8rem;background:#243440;border:1px solid #506371;border-radius:.4rem;color:#eaf4f7}nav a{text-decoration:none}a,button,summary{cursor:pointer}button:hover,nav a:hover{background:#344d58}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #88dfc8;outline-offset:3px}#preview,#importLinks,#refreshInventory{background:#a6e4ce;color:#122922;border-color:#a6e4ce;font-weight:650}input,select,textarea{border:1px solid #506371;border-radius:.4rem;background:#111c24;color:inherit;max-width:100%;box-sizing:border-box}details{margin:.7rem 0;padding:.55rem .7rem;border:1px solid #344654;border-radius:.4rem}summary{font-weight:600}#referenceList,#inventoryResults{display:grid;gap:.35rem;max-height:28rem;overflow:auto}#referenceList button{text-align:left;margin:0}#referenceImage{max-width:min(100%,300px);max-height:360px;object-fit:contain}#inventoryResults details{margin:0}#inventoryResults p{overflow-wrap:anywhere}.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}.hint{font-size:.92rem;color:#b9cbd1}section[id],main[id]{scroll-margin-top:1rem}
+</style>
+<style>
+[hidden]{display:none!important}nav a[aria-current=page],#inventoryTabs button[aria-pressed=true]{background:#a6e4ce;color:#122922;border-color:#a6e4ce;font-weight:650}
+body:has(#models:not([hidden])){max-width:1480px}
+#write>section{min-width:0}#write>section[aria-label=Chat],#write>section[aria-label="Chat renders"]{grid-column:1/-1}#chatLogDev table{border-collapse:collapse;width:100%}#chatLogDev th,#chatLogDev td{text-align:left;padding:.25rem .5rem;border-bottom:1px solid #344654;overflow-wrap:anywhere}
+#models{background:#191919;color:#f3f3f3;--lora-surface:#252525;--lora-border:#41464f;--lora-accent:#009dff;--border-radius-base:8px}
+#draftProgress,#renderImages img{width:100%}#renderImages img{height:auto;border-radius:.5rem}
+#adapterCards.card-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));max-height:34rem;overflow:auto;align-items:start}
+#adapterCards .model-card{min-width:0;aspect-ratio:auto;display:block}
+#adapterCards .model-card small,#adapterCards .model-card>input{display:block;margin:.45rem;width:calc(100% - .9rem)}
+#adapterCards .cover-caption{cursor:pointer}#adapterCards .cover-caption input{justify-self:start}
+#adapterFeedback form{border-top:1px solid #506371;padding-top:.6rem;margin-top:.6rem}
+#inventoryTabs button[aria-pressed=true]{background:#008ee8;color:white;border-color:#139eff}
+#inventoryResults.card-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px 12px;max-height:none;overflow:visible;align-items:start}
+#inventoryResults .model-card{display:block;max-width:none;min-width:0;aspect-ratio:auto;transition:border-color .15s}
+.model-cover{position:relative;display:block;list-style:none;aspect-ratio:896/1152;overflow:hidden;background:linear-gradient(150deg,#303945,#16191f)}
+.model-cover::-webkit-details-marker{display:none}
+.model-cover img,.model-cover video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.model-cover .cover-type{position:absolute;top:.6rem;left:.6rem;background:#14171de6;border-radius:.25rem;padding:.25rem .45rem;font-size:.78rem}
+.cover-caption{position:absolute;inset:auto 0 0;padding:2.5rem .65rem .65rem;background:linear-gradient(transparent,#121419eb 55%);display:grid;gap:.25rem}
+.cover-caption small{color:#c2c8d0}
+.model-card .model-details{padding:.65rem}
+</style>
+<h1>Scene Memory Writer</h1>
+<p>Try the local writer, compare drafts, and save what you’d change. Preview writes text on the CPU.</p>
+<nav aria-label="Writer sections"><a href="#write" data-panel>Write &amp; review</a><a href="#references" data-panel>Import references</a><a href="#models" data-panel>Reference models</a><a href="/scene-memory/writer/cards">Model cards</a><a href="/scene-memory/batches">Scene batches</a><a href="/">ComfyUI</a></nav>
+<main id="write">
+<section aria-label="Chat"><h2>Ask for an image</h2>
+<div id="chatLog" role="log" aria-live="polite" style="white-space:pre-wrap"></div>
+<label for="chatInput">What should the image show?</label><textarea id="chatInput" rows="3" maxlength="4000"></textarea>
+<div><button id="chatSend" type="button">Make image</button> <button id="chatDiscard" type="button">Discard</button></div>
+<p class="hint">Makes Anima images only for now, with the Anima model chosen under "Writer render models and profile".</p>
+</section>
+<section aria-label="Chat renders"><h2>Chat renders (dev view)</h2>
+<p class="hint">What the writer picked for each chat picture: checkpoint, LoRAs and why. Updates every 5 seconds.</p>
+<p id="chatLogDevStatus" role="status"></p><div id="chatLogDev"></div>
+</section>
+<section aria-label="Writer controls"><h2>Write a draft</h2>
+<label for="profile">Image model profile</label>
+<select id="profile"><option>Anima</option><option>General still</option><option>Krea 2</option><option>MOSS-Image</option><option>Wan 2.2</option><option>Other video</option></select>
+<label for="idea">Scene idea</label><textarea id="idea" rows="3" maxlength="4000" placeholder="An adult locksmith closing a shop during a rainstorm"></textarea>
+<label for="guidance">How should the writer improve?</label><textarea id="guidance" rows="5" maxlength="2000" placeholder="Give the light a visible source. Use one clear action. Avoid generic quality tags."></textarea>
+<p id="guidanceReference" class="hint" hidden></p>
+<details><summary>Writer settings</summary><label for="seed">Seed for comparing drafts</label><input id="seed" type="number" min="0" max="2147483646" value="1">
+<label for="checkpoint">Exact checkpoint · optional stable filename or ID</label><input id="checkpoint" maxlength="1000">
+<label for="detail">Prompt detail</label><select id="detail"><option value="concise">Concise · 120 words</option><option value="detailed" selected>Detailed · 240 words</option><option value="extensive">Extensive · 400 words</option></select>
+<label for="contextTokens">Context tokens</label><input id="contextTokens" type="number" min="4096" max="32768" value="8192">
+<label for="outputTokens">Output tokens</label><input id="outputTokens" type="number" min="512" max="8192" value="2048">
+<label for="localWriterModel">Local Ollama writer model</label>
+<select id="localWriterModel" aria-describedby="writerModelStatus"><option value="qwen3.5:9b">qwen3.5:9b</option></select>
+<button type="button" id="refreshWriterModels">Refresh Ollama models</button>
+<button type="button" id="releaseWriterGpu" hidden>Retry GPU release</button>
+<p id="writerModelStatus" role="status"></p>
+<label id="noThinkingControl" hidden><input type="checkbox" id="noThinking" checked> No thinking</label>
+<label for="scorePrefix">Anima score tags · optional</label><input id="scorePrefix" maxlength="90" value="score_9">
+<button id="saveSettings">Save writer settings</button></details>
+<label for="feedbackScope">Save feedback for</label><select id="feedbackScope"><option value="family">This model family</option><option value="global">All profiles</option><option value="checkpoint">Exact checkpoint</option></select>
+<label for="writingRating">Writing rating · optional 1–10</label><input id="writingRating" type="number" min="1" max="10">
+<div><button id="preview">Preview draft</button> <button type="button" id="cancelWriter" hidden>Cancel draft</button><button id="saveGuidance">Save guidance for ComfyUI</button></div>
+<button id="retryDraft" disabled>Retry with feedback</button>
+<p id="status" role="status" aria-live="polite"></p>
+<progress id="draftProgress" aria-label="Draft generation progress" hidden></progress>
+</section>
+<section aria-label="Compare and edit prompts"><h2>Review your draft</h2>
+<details><summary>Compare with the previous draft</summary><label for="previous">Previous draft</label><textarea id="previous" readonly rows="5"></textarea></details>
+<label for="draft">Current draft · edit here</label><textarea id="draft" rows="8" maxlength="3000"></textarea>
+<button id="saveEdit" disabled>Save edited prompt as example</button>
+<div><button id="generateImage" type="button">Generate test image</button></div>
+<p id="renderStatus" role="status"></p><div id="renderImages"></div>
+<details id="writerModelPanel" open><summary>Writer render models and profile</summary>
+<label for="writerPrimary">Checkpoint or diffusion model</label><select id="writerPrimary"></select>
+<label for="writerLoaderFamily">Loader family</label><select id="writerLoaderFamily"></select>
+<label for="writerVae">VAE</label><select id="writerVae"></select>
+<label for="writerEncoder">CLIP or text encoder</label><select id="writerEncoder"></select>
+<div class="card-grid">
+<div><label for="writerSampler">Sampler</label><select id="writerSampler"></select></div>
+<div><label for="writerScheduler">Scheduler</label><select id="writerScheduler"></select></div>
+<div><label for="writerSteps">Steps</label><input id="writerSteps" type="number" value="20" min="1" max="150"></div>
+<div><label for="writerCfg">CFG</label><input id="writerCfg" type="number" value="4" min="0" max="30" step="0.1"></div>
+<div><label for="writerWidth">Width</label><input id="writerWidth" type="number" value="832" min="64" max="4096" step="8"></div>
+<div><label for="writerHeight">Height</label><input id="writerHeight" type="number" value="1216" min="64" max="4096" step="8"></div>
+</div>
+<button id="saveWriterProfile" type="button">Save render profile</button>
+<button id="refreshWriterInventory" type="button">Refresh render model inventory</button>
+<p id="writerProfileStatus" role="status"></p>
+</details>
+<details><summary>Plan a render recipe</summary>
+<label for="recipeMode">Scene source</label><select id="recipeMode"><option value="AI">AI draft</option><option value="Jinja2">Jinja scene · local rules</option></select>
+<label for="recipeLimit">Maximum LoRAs</label><input id="recipeLimit" type="number" min="0" max="12" value="5">
+<button id="planRecipe">Plan render recipe</button><pre id="recipeResult"></pre></details>
+<details id="adapterPicker"><summary>Choose LoRAs by preview</summary>
+<label><input id="manualAdapters" type="checkbox"> Use my selection for this render</label>
+<label for="adapterSearch">Find installed LoRAs</label><input id="adapterSearch" type="search">
+<button id="adapterRefresh" type="button">Refresh local LoRAs</button>
+<p id="adapterStatus" role="status"></p><div id="adapterCards" class="card-grid"></div>
+</details>
+<div id="adapterFeedback"></div>
+<details><summary>References used</summary><div id="examples"></div></details>
+<details><summary>Saved feedback history</summary><button id="reloadFeedback">Reload history</button><div id="feedbackHistory"></div></details>
+<details><summary>Draft history</summary><div id="draftHistory"></div></details>
+</section>
+</main>
+<section id="references" aria-label="Reference imports" style="margin-top:1rem">
+<h2>Reference images</h2>
+<label for="referenceLinks">Paste Civitai image links</label>
+<textarea id="referenceLinks" rows="3" placeholder="https://civitai.com/images/123"></textarea>
+<details><summary>Import a window of Chrome tabs</summary>
+<p>Open the Chrome window with your references. Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> to bookmark its tabs in a folder. Open Bookmark Manager with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> and use its menu to export bookmarks. Choose that HTML file below, review the extracted image links, then click Import links.</p>
+<label for="bookmarkFile">Chrome bookmarks HTML</label><input id="bookmarkFile" type="file" accept=".html,.htm">
+<p class="hint">The file is read locally. Exported bookmarks may include earlier references, so review the list before importing.</p>
+</details>
+<button id="importLinks">Import links</button><button id="retryImports" disabled>Retry incomplete imports</button>
+<details><summary>Import image files or a recipe sidecar</summary><label for="referenceFiles">Or choose images</label><input id="referenceFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+<label for="referenceMetadata">Optional JSON metadata · for one image</label><input id="referenceMetadata" type="file" accept=".json,application/json">
+<label for="referencePrompt">Optional prompt · for one image</label><textarea id="referencePrompt" rows="2"></textarea>
+<button id="importFiles">Import images</button></details>
+<p id="importStatus" role="status" aria-live="polite"></p>
+<details><summary>Import log</summary><pre id="importProgress"></pre></details>
+<button id="refreshReferences">Refresh references</button>
+<label for="referenceSearch">Find a reference by URL or prompt</label><input id="referenceSearch" type="search"><div id="referenceList"></div>
+
+<div id="referenceDetail" hidden>
+<img id="referenceImage" alt="Imported reference" style="max-width:100%;max-height:480px">
+<p id="referenceSource"></p><details><summary>Prompt and generation settings</summary><pre id="referenceRecipe"></pre></details>
+<button id="teachFromReference">Write feedback about this reference</button>
+<button id="saveReferenceExample">Use prompt as a writing example</button><p id="exampleStatus" role="status"></p>
+<button id="analyzeReference">Analyze image on CPU</button><p id="visionStatus" role="status"></p>
+<label for="visualNotes">Visual observations · edit or enter manually</label><textarea id="visualNotes" rows="6" maxlength="12000"></textarea>
+<label><input id="acceptVisualNotes" type="checkbox">Use these reviewed notes in writer references</label>
+<button id="saveVisualNotes">Save visual notes</button>
+<p id="resourceStatus" role="status"></p><div id="referenceResources"></div>
+<details><summary>Original metadata and field sources</summary><pre id="referenceRaw"></pre></details>
+</div>
+</section>
+<section id="models" style="margin-top:1rem" hidden>
+<h2>Reference models</h2>
+<p>Compare the LoRAs, checkpoints, and other files reported by your imported images with your local inventory.</p>
+<button id="refreshInventory">Refresh model inventory</button>
+<a href="/loras" target="_blank" rel="noopener">Open LoRA Manager</a>
+<p id="inventoryStatus" role="status"></p>
+<div id="inventoryTabs" role="group" aria-label="Model availability">
+<button type="button" data-view="installed" aria-pressed="true">Have</button>
+<button type="button" data-view="missing" aria-pressed="false">Missing</button>
+<button type="button" data-view="uncertain" aria-pressed="false">Needs confirmation</button>
+<button type="button" data-view="local" aria-pressed="false">All local files</button>
+</div>
+<div class="filters">
+<div><label for="inventoryKind">Model type</label><select id="inventoryKind"><option value="">All types</option><option value="lora">LoRAs</option><option value="checkpoint">Checkpoints</option><option value="diffusion">Diffusion models</option><option value="vae">VAEs</option><option value="encoder">Text encoders</option><option value="unknown">Unknown type</option></select></div>
+<div><label for="inventorySearch">Search models</label><input id="inventorySearch" type="search"></div>
+</div>
+<p id="inventorySummary" role="status"></p>
+<div id="inventoryResults" class="card-grid"></div>
+</section>
+<details><summary>Teach the Writer your style</summary>
+<ol><li>Pick a model profile and start with a few varied examples that show what you like about composition, lighting, or prompt structure.</li><li>Use the same scene idea and seed to compare drafts. Describe a specific edit, such as “show where the light comes from” or “give the subject one action.”</li><li>Save the corrected draft as an example or save the guidance for that model family. Open References used to see what influenced the draft. Retest on a different scene before adding more guidance.</li></ol>
+</details>
+<script src="/scene-memory/writer/import-controls.js" defer></script>
+<script src="/scene-memory/writer/render-controls.js" defer></script>
+<script src="/scene-memory/review/rating-buttons.js"></script>
+<script src="/scene-memory/writer/chat.js" defer></script>
+<script src="/scene-memory/writer/chat-log.js" defer></script>
+<script>
+const field = id => document.getElementById(id);
+const base = '/scene-memory/writer/';
+const status = text => { field('status').textContent = text; };
+let draftProfile = '', draftIdea = '', draftId = '', referenceId = '', feedbackId = null, editContext = null, draftOriginal = '';
+let draftRenderProfile = '';
+let writerModels = [], savedWriterModel = '', savedWriterDigest = '', writerJob;
+const defaultWriterModel = 'qwen3.5:9b';
+async function read(url, payload) {
+  const options = payload ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)} : {};
+  const response = await fetch(base + url, options);
+  if (!response.ok) throw Object.assign(new Error(await response.text()), {status:response.status});
+  return response.json();
+}
+function controls() {
+  return {profile:field('profile').value, idea:field('idea').value, guidance:field('guidance').value, seed:Number(field('seed').value), checkpoint:field('checkpoint').value.trim(), settings:{detail:field('detail').value, context_tokens:Number(field('contextTokens').value),output_tokens:Number(field('outputTokens').value),model:field('localWriterModel').value,no_thinking:field('noThinking').checked,score_prefix:field('scorePrefix').value.trim()}};
+}
+function showWriterModel() {
+  const selected = field('localWriterModel').value;
+  const model = writerModels.find(item => item.name === selected);
+  field('noThinkingControl').hidden = !model?.supports_no_thinking;
+  const changed = model && selected === savedWriterModel && savedWriterDigest && model.digest !== savedWriterDigest;
+  field('writerModelStatus').textContent = changed ? 'This tag changed. Save writer settings to accept the new model digest.'
+    : model?.can_write ? 'Installed · ' + model.digest.slice(0, 12)
+    : model ? 'This model cannot generate local Writer text.'
+    : 'The saved model is unavailable. Select an installed model.';
+}
+async function refreshWriterModels(selected = field('localWriterModel').value) {
+  try {
+    const result = await read('local-models');
+    writerModels = result.models;
+    const select = field('localWriterModel');
+    const options = writerModels.map(model => {
+      const option = new Option(model.name + (model.can_write ? '' : ' (unavailable for writing)'), model.name);
+      option.disabled = !model.can_write;
+      return option;
+    });
+    if (selected && !writerModels.some(model => model.name === selected)) {
+      const unavailable = new Option(selected + ' (unavailable)', selected);
+      unavailable.disabled = true;
+      options.unshift(unavailable);
+    }
+    select.replaceChildren(...options);
+    if (selected) select.value = selected;
+    field('releaseWriterGpu').hidden = !result.release_pending;
+    showWriterModel();
+  } catch (error) {
+    field('writerModelStatus').textContent = error.message;
+  }
+}
+field('localWriterModel').onchange = showWriterModel;
+field('refreshWriterModels').onclick = () => refreshWriterModels();
+field('releaseWriterGpu').onclick = async () => {
+  try {
+    await read('release-gpu', {});
+    await refreshWriterModels();
+    status('Ollama GPU release verified.');
+  } catch (error) { status(error.message); }
+};
+field('cancelWriter').onclick = () => writerJob?.abort();
+async function load() {
+  try {
+    const profile = field('profile').value;
+    const data = await read('guidance?' + new URLSearchParams({profile,checkpoint:field('checkpoint').value.trim()}));
+    if (profile !== field('profile').value) return;
+    field('detail').value = data.settings.detail;
+    field('contextTokens').value = data.settings.context_tokens;
+    field('outputTokens').value = data.settings.output_tokens;
+    savedWriterModel = data.settings.model || defaultWriterModel;
+    if (!savedWriterModel.split('/').at(-1).includes(':')) savedWriterModel += ':latest';
+    savedWriterDigest = data.settings.model_digest || '';
+    field('noThinking').checked = data.settings.no_thinking ?? true;
+    await refreshWriterModels(savedWriterModel);
+    field('scorePrefix').value = data.settings.score_prefix ?? (profile === 'Anima' ? 'score_9' : '');
+    const drafts = await read('drafts?' + new URLSearchParams({profile}));
+    field('draftHistory').replaceChildren();
+    for (const row of drafts.drafts) {
+      const button=document.createElement('button');
+      button.textContent=row.created + ' · ' + row.idea;
+      button.onclick=async()=>{try {
+        const draft=await read('drafts/'+row.id);
+        draftId=draft.id; draftProfile=draft.profile; draftIdea=draft.idea; draftOriginal=draft.prompt;
+        draftRenderProfile=JSON.parse(draft.settings).render_profile || '';
+        field('idea').value=draft.idea; field('checkpoint').value=draft.checkpoint;
+        field('draft').value=draft.prompt; field('previous').value='';
+        showContext(JSON.parse(draft.context));
+        if(draft.parent_id)field('previous').value=(await read('drafts/'+draft.parent_id)).prompt;
+        field('retryDraft').disabled=false;field('saveEdit').disabled=false;feedbackId=null;editContext=null;
+        status('Draft restored. Enter feedback and retry.');
+      }catch(error){status(error.message);}};
+      field('draftHistory').append(button);
+    }
+    field('feedbackHistory').replaceChildren();
+    for (const row of data.history) {
+      const entry = document.createElement('div');
+      const text = document.createElement('p');
+      text.textContent = (row.active ? 'Active' : 'Retired') + ' · ' + row.scope + ' · ' + (row.critique || row.corrected_prompt || 'Rating ' + row.rating);
+      entry.append(text);
+      if (row.active) {
+        const edit = document.createElement('button');
+        edit.textContent = 'Edit';
+        edit.onclick = async () => { feedbackId=row.id; editContext=row; field('guidance').value=row.critique; field('draft').value=row.corrected_prompt; field('feedbackScope').value=row.scope; field('writingRating').value=row.rating || ''; if(row.draft_id){try{field('previous').value=(await read('drafts/'+row.draft_id)).prompt;}catch(error){status(error.message);return;}} status('Editing saved feedback. Save creates a new revision.'); };
+        const retire = document.createElement('button');
+        retire.textContent = 'Retire';
+        retire.onclick = async () => {
+          try { await read('save',{profile,kind:'feedback',previous_id:row.id,scope:row.scope,checkpoint:row.scope_id,critique:row.critique,prompt:row.corrected_prompt,active:false,draft_id:row.draft_id,reference_id:row.reference_id}); await load(); }
+          catch(error) { status(error.message); }
+        };
+        entry.append(edit,retire);
+      }
+      field('feedbackHistory').append(entry);
+    }
+  } catch (error) { status(error.message); }
+}
+field('profile').onchange = () => { feedbackId=null; editContext=null; draftId=''; draftRenderProfile=''; field('retryDraft').disabled=true; field('checkpoint').value=''; load(); };
+field('checkpoint').onchange = load;
+field('reloadFeedback').onclick = load;
+async function generate(retry=false) {
+  const input = controls();
+  if (retry) input.parent_id=draftId;
+
+  field('preview').disabled = true;
+  field('retryDraft').disabled = true;
+  field('draftProgress').hidden = false;
+  field('draftProgress').removeAttribute('value');
+  writerJob = new AbortController();
+  field('cancelWriter').hidden = false;
+  status('Preparing the GPU for Ollama…');
+  try {
+    if (!retry) {
+      input.render_selection = await window.sceneMemoryWriterSelection();
+      input.profile = field('profile').value;
+    }
+    const draft = await streamDraft(input, writerJob.signal);
+    field('previous').value = field('draft').value;
+    field('draft').value = draft.prompt;
+    showContext(draft.context);
+    draftProfile = input.profile;
+    draftIdea = input.idea;
+    draftId = draft.draft_id;
+    draftRenderProfile = draft.render_profile;
+    field('checkpoint').value = draft.checkpoint;
+    draftOriginal = draft.prompt;
+    feedbackId = null;
+    editContext = null;
+    field('retryDraft').disabled=false;
+    field('saveEdit').disabled = false;
+    const gpu = draft.gpu;
+    status('Draft ready in ' + draft.seconds + ' seconds · ' + gpu.placement + ' · ' +
+      Math.round(gpu.size_vram / 1048576).toLocaleString() + ' MiB · Ollama unloaded.');
+    field('draftProgress').value = 1;
+  } catch (error) {
+    if (error.name === 'AbortError') status('Draft cancelled. Releasing the Ollama model.');
+    else {
+      status(error.message);
+      if (error.message.includes('GPU release') || error.message.includes('Ollama unload')) {
+        field('releaseWriterGpu').hidden = false;
+      }
+    }
+  }
+  finally {
+    writerJob = undefined;
+    field('cancelWriter').hidden = true;
+    field('preview').disabled = false;
+    field('retryDraft').disabled = !draftId;
+    if (!field('draftProgress').hasAttribute('value')) field('draftProgress').hidden = true;
+  }
+}
+function showContext(context) {
+  const list = field('examples');
+  list.replaceChildren();
+  if (context.budget_warning) {
+    const note = document.createElement('p');
+    note.textContent = context.budget_warning;
+    list.append(note);
+  }
+  for (const row of context.guidance || []) {
+    const line = document.createElement('pre');
+    line.textContent = 'Saved ' + row.scope + ' guidance\n' + row.text;
+    list.append(line);
+  }
+  for (const example of context.examples || []) {
+    const detail = document.createElement('details');
+    const label = document.createElement('summary');
+    const imported = example.reference_id || (example.id.startsWith('reference:') ? example.id.slice(10) : '');
+    label.textContent = imported ? 'Imported reference' : 'Saved writing example';
+    detail.append(label);
+    if (imported) {
+      const open = document.createElement('button');
+      open.textContent = 'Open imported image';
+      open.onclick = () => window.dispatchEvent(new CustomEvent('scene-reference-open',{detail:imported}));
+      detail.append(open);
+    }
+    const text = document.createElement('pre');
+    text.textContent = [example.prompt, example.visual_notes].filter(Boolean).join('\n');
+    detail.append(text);
+    list.append(detail);
+  }
+  if (!list.childElementCount) list.textContent = 'No saved guidance or examples were used.';
+}
+async function streamDraft(input, signal) {
+  const response = await fetch(base + 'preview?stream=1', {method:'POST', signal,
+    headers:{'Content-Type':'application/json'}, body:JSON.stringify(input)});
+  if (!response.ok) throw new Error(await response.text());
+  let pending = '', draft;
+  for await (const chunk of response.body.pipeThrough(new TextDecoderStream())) {
+    pending += chunk;
+    const lines = pending.split('\n');
+    pending = lines.pop();
+    for (const line of lines) {
+      const event = JSON.parse(line);
+      if (event.error) throw new Error(event.error);
+      if (event.draft) draft = event.draft;
+      else if (event.written) status('Writing with Ollama · ' + event.written.toLocaleString() + ' characters received');
+      else status('Loading the local model and preparing references…');
+    }
+  }
+  if (!draft) throw new Error('The draft stream ended before Ollama returned a complete prompt.');
+  return draft;
+}
+field('preview').onclick = () => generate();
+field('retryDraft').onclick = () => generate(true);
+field('saveGuidance').onclick = async () => {
+  try { const result=await read('save',{...controls(),kind:'feedback',previous_id:feedbackId,scope:field('feedbackScope').value,critique:field('guidance').value,prompt:editContext || field('draft').value !== draftOriginal ? field('draft').value : '',draft_id:editContext ? editContext.draft_id : draftId || null,reference_id:editContext ? editContext.reference_id : referenceId || null,rating:field('writingRating').value ? Number(field('writingRating').value) : null}); feedbackId=result.feedback_id; await load(); status('Feedback saved for future requests.'); }
+  catch (error) { status(error.message); }
+};
+field('saveEdit').onclick = async () => {
+  try {
+    await read('save',{profile:draftProfile,idea:draftIdea,prompt:field('draft').value,kind:'correction',draft_id:draftId});
+    status('Edited example saved for ' + draftProfile + '.');
+  } catch (error) { status(error.message); }
+};
+field('saveSettings').onclick = async () => {
+  try {
+    await read('save', {...controls(),kind:'settings'});
+    savedWriterModel = field('localWriterModel').value;
+    savedWriterDigest = writerModels.find(model => model.name === savedWriterModel)?.digest || '';
+    await refreshWriterModels();
+    status('Writer settings saved.');
+  } catch (error) { status(error.message); }
+};
+window.addEventListener('scene-reference-teach',event=>{
+  location.hash='write';
+  feedbackId=null;
+  editContext=null;
+  referenceId=event.detail.id;
+  const hint=field('guidanceReference');
+  hint.hidden=false;
+  hint.textContent='Feedback will be linked to ' + event.detail.label;
+  field('write').hidden=false;
+  field('guidance').focus();
+});
+window.addEventListener('scene-reference-example',async event=>{
+  const profile=field('profile').value;
+  const message=field('exampleStatus');
+  const button=field('saveReferenceExample');
+  button.disabled=true;
+  try {
+    await read('save',{profile,kind:'feedback',scope:'family',reference_id:event.detail.id,prompt:event.detail.prompt});
+    message.textContent='Saved a priority writing example for ' + profile + '.';
+    await load();
+  } catch(error) { message.textContent=error.message; }
+  finally { button.disabled=false; }
+});
+load();
+
+</script>
