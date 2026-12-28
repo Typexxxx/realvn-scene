@@ -53,6 +53,7 @@ function reply(s, event, out) {
   const present = presentNames(event.present)
   const place = clip(event.place, 60)
   const word = timeWord(event.time)
+  const been = [s.place, ...s.scenes, ...s.turn ? [] : [place]].filter(Boolean)
   // The waiting roll and the gossip in the last note are now used.
   s.roll = null
   s.gossip = s.gossip.filter(g => !(g.to && present.some(n => findKey(s.people, n) === g.to)))
@@ -86,7 +87,7 @@ function reply(s, event, out) {
   journal.applyStatuses(s, f.status, present)
   journal.applyGoals(s, f, out)
   journal.applyFacts(s, f.facts)
-  journal.applyPlaces(s, f.places, out)
+  journal.applyPlaces(s, f.places, out, been)
   // Gossip that the story or her feelings now name has come out.
   for (const g of s.gossip) if (g.to && f.feel.some(x => alike(g.what, x.why) >= 0.6))
     journal.applyFacts(s, [{ subject: `${s.people[g.to]?.name} heard`, text: g.what }])
@@ -104,7 +105,7 @@ function reply(s, event, out) {
   }
   if (set.people) for (const key of Object.keys(s.people))
     if (!before.has(key) && !s.people[key].main) out.asks.push(asks.personAsk(s, key, event))
-  if (set.recap && s.turn > 1 && Number(event.idle_h) >= 8) out.asks.push(asks.recapAsk(s))
+  if (set.recap && s.turn > 1 && Number(event.idle_h) >= 8) out.asks.push(asks.recapAsk(s, event))
 }
 
 function act(s, e, out) {
@@ -133,7 +134,7 @@ function act(s, e, out) {
     if (e.act === 'roll' && clip(e.text, 200)) out.line = clip(e.text, 200)
   } else if (e.act === 'fact' && set.codex && e.remove) {
     s.facts = s.facts.filter(f => f.subject.toLowerCase() !== bare(e.subject).toLowerCase() && f.subject !== e.subject)
-  } else if (e.act === 'recap' && set.recap) out.asks.push(asks.recapAsk(s))
+  } else if (e.act === 'recap' && set.recap) out.asks.push(asks.recapAsk(s, e))
 }
 
 export function step(state, event) {

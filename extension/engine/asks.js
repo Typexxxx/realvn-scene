@@ -31,15 +31,17 @@ export const personAsk = (s, key, event) => ask(s, `person:${key}`, 'person', s.
   [`Story character: ${s.people[key].name} (the main character is ${s.main}).`, `Latest messages: ${clip(event.user, 400)} / ${clip(event.reply, 1200)}`,
     `JSON keys: {${PROFILE},"hides":[which of ${AXES.join(', ')} they hide]}`].join('\n'), 250)
 
-export function recapAsk(s) {
+export function recapAsk(s, event = {}) {
   for (const [id, p] of Object.entries(s.pending)) if (p.ask?.kind === 'recap') delete s.pending[id]
   return ask(s, nextId(s, 'recap:'), 'recap', '', [
-    `Tell ${s.player || 'the player'} where the story stands, in at most 90 words.`,
+    // shown to the reader as it is, so not notes for the game master
+    `Write a short "previously" for the reader, ${s.player || 'the player'}: what happened so far, in at most 50 words, in the past tense, calling them "you". Only what happened: no advice, no suggestions, nothing about what to do next or how to write.`,
     `Scenes so far: ${s.scenes.join('; ') || 'one'}`,
     `Goals: ${s.goals.map(g => `${g.text} (${g.state})`).join('; ') || 'none'}`,
     `Facts: ${s.facts.slice(-20).map(f => `${f.subject}: ${f.text}`).join('; ') || 'none'}`,
+    clip(event.reply, 1200) && `The last scene: ${clip(event.reply, 1200)}`,
     'JSON keys: {"recap":"..."}'
-  ].join('\n'), 250)
+  ].filter(Boolean).join('\n'), 250)
 }
 
 export function parse(text) {

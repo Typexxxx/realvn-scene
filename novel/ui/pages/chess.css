@@ -1,0 +1,63 @@
+/* A board on a table: wood or metal, two colours of squares, the score on a sheet of paper beside it. */
+.chess { --table: #4a2616; --grain: #381b0e; --rim: #2a1209; --pale: #ead7ae; --deep: #8a5530; --brass: #d9ab4a; --ink: #f8edd4; --paper: #f4ead0; --write: #2a1a0c; --light: #fdf6e3; --dark: #241a20;
+  --title: Gabriola, serif; --text: Candara, sans-serif; position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--ink); font: 18px/1.3 var(--text);
+  background: var(--table) repeating-linear-gradient(91deg, transparent 0 37px, var(--grain) 37px 40px, transparent 40px 97px); }
+.chess-fantasy { --table: #3a2a17; --grain: #24180b; --rim: #191007; --pale: #c9a878; --deep: #5f4226; --brass: #e0a050; --paper: #e3cd9c; --title: 'Palatino Linotype', serif; --text: 'Palatino Linotype', serif; }
+.chess-historical { --table: #263524; --grain: #1f2c1e; --rim: #2b120c; --pale: #e8d8b4; --deep: #6d3a28; --brass: #cfae6c; --title: Constantia, serif; --text: Constantia, serif; }
+.chess-scifi { --table: #090b18; --grain: #161c38; --rim: #11162c; --pale: #7fd6e0; --deep: #1d3160; --brass: #37e3f0; --paper: #101a3a; --write: #d8fbff; --ink: #e8fbff; --light: #eaffff; --dark: #3a0b3d; --title: Bahnschrift, sans-serif; --text: Bahnschrift, sans-serif; }
+.chess * { box-sizing: border-box; margin: 0; padding: 0; }
+.chess button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.chess button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.chess-head { position: absolute; left: 40px; right: 40px; top: 6px; height: 62px; display: flex; justify-content: space-between; align-items: center; }
+.chess-head h2 { font: 400 38px/1.4 var(--title); color: var(--brass); }
+.chess-frame { position: absolute; left: 70px; top: 76px; width: 570px; height: 622px; }
+.chess-board { display: grid; grid-template-columns: repeat(8, 66px); grid-template-rows: repeat(8, 66px); width: 570px; height: 570px; padding: 0; border: 21px solid var(--rim); outline: 2px solid var(--brass); box-shadow: 0 18px 34px rgba(0, 0, 0, .65); }
+.chess-scifi .chess-board { box-shadow: 0 0 30px var(--brass); }
+.chess .chess-sq { position: relative; width: 66px; height: 66px; display: grid; place-items: center; }
+.chess .chess-pale { background: var(--pale); color: var(--deep); }
+.chess .chess-deep { background: var(--deep); color: var(--pale); }
+.chess .chess-was { box-shadow: inset 0 0 0 4px var(--brass); }
+.chess .chess-picked { box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 8px #1c1006; }
+.chess-to::after { content: ''; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: rgba(20, 10, 4, .6); border: 3px solid rgba(255, 255, 255, .85); }
+.chess .chess-checked { background: #b8323a; }
+.chess .chess-sq:focus-visible { outline-offset: -4px; z-index: 2; }
+.chess-rank, .chess-file { position: absolute; font-size: 16px; color: var(--brass); pointer-events: none; }
+.chess-rank { left: -17px; } .chess-file { bottom: -21px; }
+.chess-man { width: 58px; height: 58px; stroke-width: 1.7; stroke-linejoin: round; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .5)); position: relative; z-index: 1; }
+.chess-light { fill: var(--light); stroke: #2a1a10; }
+.chess-dark { fill: var(--dark); stroke: #f3e2bd; }
+.chess .chess-cut { fill: none; }
+.chess .chess-light .chess-eye { fill: #2a1a10; } .chess .chess-dark .chess-eye { fill: #f3e2bd; }
+
+.chess-side { position: absolute; left: 700px; right: 50px; top: 80px; bottom: 34px; display: flex; flex-direction: column; gap: 8px; }
+.chess-who h3 { font: 400 30px/1.4 var(--title); color: var(--brass); }
+.chess-style { font-style: italic; min-height: 24px; }
+.chess-status { font-size: 24px; font-weight: 700; }
+.chess-end { padding: 8px 14px !important; background: var(--paper); color: var(--write); border: 3px double var(--brass); }
+.chess-note { min-height: 24px; }
+.chess-side h4 { font: 400 24px/1.3 var(--title); color: var(--brass); }
+.chess-sheet { flex: 1; min-height: 100px; overflow-y: auto; background: var(--paper); color: var(--write); padding: 8px 8px 8px 52px !important; line-height: 28px; box-shadow: 0 6px 14px rgba(0, 0, 0, .5); }
+.chess-sheet li span { display: inline-block; width: 130px; }
+.chess-taken { display: flex; flex-wrap: wrap; min-height: 34px; }
+.chess-taken .chess-man { width: 26px; height: 34px; }
+.chess-actions { display: flex; gap: 10px; }
+.chess .chess-go { min-height: 48px; padding: 0 18px; background: var(--brass); color: #1c1006; font: 700 19px var(--text); border-bottom: 5px solid rgba(0, 0, 0, .4); text-align: center; }
+.chess .chess-go:active { translate: 0 3px; border-bottom-width: 2px; }
+
+.chess-invite { display: flex; flex-direction: column; gap: 16px; padding: 22px !important; background: var(--rim); border: 3px double var(--brass); box-shadow: 0 10px 22px rgba(0, 0, 0, .55); }
+.chess-pick { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chess-pick legend { font: 400 26px/1.4 var(--title); color: var(--brass); }
+.chess .chess-choice { min-width: 84px; min-height: 42px; padding: 0 14px; border: 2px solid var(--brass); text-align: center; }
+.chess .chess-choice[aria-pressed=true] { background: var(--brass); color: #1c1006; font-weight: 700; }
+.chess-promo { position: absolute; left: 105px; top: 220px; width: 360px; padding: 16px !important; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: var(--rim); border: 3px double var(--brass); z-index: 3; }
+.chess-promo p { width: 100%; text-align: center; }
+.chess-promo .chess-choice { min-width: 70px; height: 70px; padding: 0; }
+.chess-error { position: absolute; left: 700px; right: 50px; bottom: 8px; color: #ffc9a8; font-weight: 700; }
+
+/* a table under one lamp, the score card beside the board */
+.chess:after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(48% 70% at 30% 8%, rgba(255, 206, 130, .55), transparent 75%), radial-gradient(90% 90% at 50% 45%, transparent 55%, rgba(10, 2, 0, .7)); mix-blend-mode: soft-light; }
+.chess .chess-side { --brass: color-mix(in srgb, var(--write) 62%, #a3261f); --ink: var(--write); color: var(--write); left: 706px; right: 44px; bottom: auto; max-height: 612px; overflow-y: auto; padding: 20px 26px 24px; rotate: .9deg; background: repeating-linear-gradient(transparent 0 31px, rgba(90, 120, 160, .2) 31px 32px), var(--paper); box-shadow: 0 16px 30px rgba(0, 0, 0, .6); }
+.chess .chess-side .chess-go { background: #8a2146; color: #fff6e4; }
+.chess .chess-side .chess-choice[aria-pressed=true] { background: #8a2146; border-color: #8a2146; color: #fff; }
+.chess .chess-side .chess-invite { background: none; border: 0; box-shadow: none; padding: 0 !important; }

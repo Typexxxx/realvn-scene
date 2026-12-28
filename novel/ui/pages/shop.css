@@ -1,0 +1,53 @@
+.shop-room{width:1180px;height:720px;display:flex;gap:14px;padding:14px;box-sizing:border-box;font:16px/1.25 Candara,sans-serif;color:#2b1d10;--wall:#2f5a54;--wood:#8a5530;--edge:#4a2a14;--paper:#fbf1da;--leather:#7a3f22;background:var(--edge)}
+.shop-room *{box-sizing:border-box;margin:0;padding:0}
+.shop-front{flex:1;min-width:0;display:flex;flex-direction:column;background:repeating-linear-gradient(90deg,#0000 0 56px,#0002 56px 58px),var(--wall);box-shadow:inset 0 0 40px #000a}
+.shop-front nav{display:flex;gap:10px;padding:0 14px;border-top:7px solid var(--edge);overflow-x:auto;min-height:44px;flex:none}
+.shop-room button{font:700 16px Candara,sans-serif;color:#fff6e4;background:#3b2416;border:0;padding:5px 12px;cursor:pointer;box-shadow:0 2px 0 #0008}
+.shop-room button:hover{background:#8a3818}.shop-room button:disabled{opacity:.6;cursor:default}
+.shop-room button:focus-visible,.shop-room select:focus-visible{outline:3px solid #ffd45c;outline-offset:1px}
+.shop-front .shop-sign{flex:none;margin-top:8px;background:var(--wood);border-bottom:3px solid var(--edge);position:relative;text-shadow:0 1px 2px #000}
+.shop-sign:before{content:"";position:absolute;left:12px;right:12px;bottom:100%;height:8px;border-inline:2px solid #c9b183}
+.shop-front .shop-sign[aria-pressed=true]{background:var(--paper);color:#2b1d10;text-shadow:none}
+.shop-front h2{align-self:center;font:400 40px/1.25 Gabriola,serif;background:var(--paper);padding:0 34px;margin-top:6px;border:3px double var(--edge);white-space:nowrap;max-width:94%;overflow:hidden}
+.shop-shelf{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:10px;padding:0 14px;border-bottom:18px solid var(--wood);box-shadow:0 8px 10px #0007}
+.shop-good{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:5px;min-width:0}
+.shop-art{width:92px;height:92px;filter:drop-shadow(5px 4px 3px #0008)}
+.shop-art path,.shop-small path{stroke:#241408;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.shop-tag{width:100%;background:var(--paper);padding:3px 6px;text-align:center;rotate:-1deg;box-shadow:0 2px 4px #0006}
+.shop-tag span{display:block;font-weight:700;min-height:2.5em}
+.shop-tag strong{font:700 20px Constantia,serif}
+.shop-tag s{margin-left:7px;font-weight:400;font-size:16px;color:#7a5a40}
+.shop-front footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin-top:14px;background:repeating-linear-gradient(90deg,#0000 0 150px,#0004 150px 153px),var(--wood);border-top:12px solid var(--edge);min-height:76px}
+.shop-front footer span,.shop-say:not(:empty){background:var(--paper);padding:4px 12px}
+.shop-say{color:#8a1508;font-weight:700}
+.shop-none{margin:30px;padding:14px;background:var(--paper);text-align:center}
+.shop-front .shop-none{margin-block:auto}
+.shop-bag{width:384px;display:flex;flex-direction:column;background:var(--leather);border-radius:26px 26px 44px 44px;box-shadow:inset 0 0 0 4px #0004,inset 0 0 30px #0008;padding:0 14px 20px}
+.shop-flap{margin:0 8px 8px;padding:8px 14px 14px;background:#0003;border-radius:0 0 50% 50%/0 0 34px 34px;border:2px dashed #e8c98a;border-top:0;color:#fff2d6;text-align:center}
+.shop-flap h3{font:400 36px/1.1 Gabriola,serif}
+.shop-flap span{font:700 18px Constantia,serif}
+.shop-bag ul{list-style:none;overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.shop-bag li{display:flex;gap:8px;background:var(--paper);padding:8px}
+.shop-small{width:44px;height:44px;flex:none}
+.shop-bag li div{flex:1;min-width:0}
+.shop-bag li b{display:block;font:700 18px/1.2 "Segoe Print",cursive}
+.shop-bag li small{font-size:16px;color:#5c452c}
+.shop-bag li p{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.shop-bag select{font:16px Candara,sans-serif;max-width:110px}
+.shop-fantasy{--wall:#4b3a2c;--wood:#6e4526;--edge:#2a170a;--paper:#eeddb2;--leather:#5c3a1e}
+.shop-historical{--wall:#5b2e33;--wood:#7a4a28;--edge:#33190c;--paper:#f3e6c6}
+.shop-scifi{--wall:#1f2a3a;--wood:#4a5a6c;--edge:#111821;--paper:#e2eded;--leather:#38424a}
+
+/* a striped awning over the counter, price tags on strings */
+.shop-room .shop-front{position:relative;background:radial-gradient(70% 50% at 50% 14%,rgba(255,206,140,.35),transparent 70%),repeating-linear-gradient(90deg,#0000 0 56px,#0002 56px 58px),var(--wall)}
+.shop-room .shop-front:before{content:"";flex:none;height:40px;background:repeating-linear-gradient(90deg,#a92f3b 0 44px,#f1e3c8 44px 88px);-webkit-mask:radial-gradient(22px 16px at 22px 24px,#000 98%,transparent) 0 0/44px 40px,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;mask:radial-gradient(22px 16px at 22px 24px,#000 98%,transparent) 0 0/44px 40px,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;box-shadow:inset 0 10px 14px -8px rgba(20,4,0,.6)}
+.shop-room .shop-tag{position:relative;margin-top:14px;padding-top:12px;border-radius:12px 12px 3px 3px;transform-origin:50% -10px;rotate:-2deg}
+.shop-room .shop-good:nth-child(even) .shop-tag{rotate:1.6deg}
+.shop-tag:before{content:"";position:absolute;left:50%;top:4px;width:7px;height:7px;translate:-50% 0;border-radius:50%;background:#2a1508;box-shadow:0 0 0 2px #c9a25a}
+.shop-tag:after{content:"";position:absolute;left:50%;top:-14px;width:1.5px;height:20px;background:#e8d5a8}
+.shop-room .shop-shelf{border-bottom-color:#7a4a26;box-shadow:0 12px 14px -2px #000a}
+.shop-art{width:108px;height:108px}
+.shop-room .shop-bag{background:radial-gradient(70% 40% at 50% 0,rgba(255,206,140,.3),transparent),var(--wood,none) 0 0/600px,var(--leather);background-blend-mode:normal,multiply,normal}
+.shop-room .shop-shelf{border-image:linear-gradient(#b98150,#6b3d1c) 1;border-bottom-style:solid}
+/* stitched pockets in the bag, so that an empty one is still a bag */
+.shop-bag ul{position:relative;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(232,201,138,.5) 0 calc(50% + 1px),transparent 0),repeating-linear-gradient(180deg,transparent 0 116px,rgba(30,10,0,.45) 116px 120px,rgba(232,201,138,.5) 120px 122px,transparent 122px 130px);border-radius:10px}

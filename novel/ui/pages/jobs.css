@@ -1,0 +1,50 @@
+.jobs-wall{width:1180px;height:720px;display:flex;font:17px/1.25 Candara,sans-serif;color:#2b2118;--frame:#5a3a22;--back:#b9854f;--paper:#fbf3df;background:var(--frame);padding:16px;gap:16px;box-sizing:border-box}
+.jobs-wall *{box-sizing:border-box;margin:0;padding:0}
+.jobs-board{flex:1;display:flex;flex-direction:column;padding:10px 18px 14px;background:radial-gradient(circle at 30% 30%,#8a5b2e 1.3px,transparent 2px) 0 0/11px 13px,radial-gradient(circle,#d9ab74 1px,transparent 2px) 5px 4px/13px 9px,var(--back);box-shadow:inset 0 0 22px rgba(30,14,0,.6)}
+.jobs-board header{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.jobs-board h2{font:400 40px/1.2 Gabriola,serif;background:var(--paper);padding:0 22px;rotate:-1deg;box-shadow:0 3px 6px #0006}
+.jobs-board header span{background:#2b2118;color:#fff4dc;padding:3px 12px;font-size:18px}
+.jobs-notes{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:264px;gap:14px 22px;padding:12px 6px 0;min-height:0}
+.jobs-note{position:relative;display:flex;flex-direction:column;gap:4px;padding:20px 16px 10px;background:var(--paper);box-shadow:2px 6px 9px #0007;font:16px/1.25 "Ink Free","Segoe Print",cursive;font-weight:700}
+.jobs-note:before{content:"";position:absolute;top:5px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#b3261e;box-shadow:inset -3px -3px 0 #0005,2px 4px 3px #0006}
+.jobs-pin1:before{background:#1f5f99}.jobs-pin2:before{background:#2f7d46;left:12%}.jobs-pin3:before{background:#c58a12;left:86%}
+.jobs-ink1{color:#18315c}.jobs-ink2{color:#4a1424}
+.jobs-lined{background:repeating-linear-gradient(transparent 0 23px,#8fb1cc88 23px 24px),#fdfbf2}
+.jobs-grid{background:linear-gradient(#7aa08a44 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,#7aa08a44 1px,transparent 1px) 0 0/18px 100%,#f3f7ea}
+.jobs-torn{background:#f4dfa6;clip-path:polygon(0 0,100% 0,100% 95%,90% 99%,78% 95%,66% 100%,52% 96%,38% 100%,25% 95%,12% 99%,0 95%)}
+.jobs-taped{background:#f7d9d0}.jobs-taped:before{width:78px;height:22px;top:-9px;margin-left:-39px;border-radius:0;background:#e8ddb0cc;rotate:-4deg;box-shadow:none}
+.jobs-card{background:#dcebf2;border-top:30px solid #c9584a55}
+.jobs-note h3{font-size:19px;line-height:1.15;text-decoration:underline;text-underline-offset:4px}
+.jobs-from{font-style:italic;font-size:16px}
+.jobs-text{flex:1;overflow:auto;font-weight:400}
+.jobs-meta{font:16px Candara,sans-serif}
+.jobs-foot{display:flex;justify-content:space-between;align-items:center}
+.jobs-foot strong{font-size:25px}
+.jobs-wall button{font:700 16px Candara,sans-serif;color:#fff6e4;background:#3b2a1c;border:0;padding:6px 13px;cursor:pointer;box-shadow:0 2px 0 #0007}
+.jobs-wall button:hover{background:#7a3218}.jobs-wall button:disabled{opacity:.45;cursor:default}
+.jobs-wall button:focus-visible,.jobs-wall input:focus-visible{outline:3px solid #ffd45c;outline-offset:2px}
+.jobs-wish{display:flex;align-items:center;gap:10px;margin-top:10px;background:#efe2ba;padding:8px 14px;box-shadow:0 3px 6px #0006;rotate:-.4deg}
+.jobs-wish label{font:400 28px/1 Gabriola,serif}
+.jobs-wish input{flex:1;min-width:0;font:700 18px "Ink Free","Segoe Print",cursive;background:transparent;border:0;border-bottom:2px dotted #3b2a1c;color:#18315c;padding:3px 6px}
+.jobs-wish input::placeholder{color:#6d5c40}
+.jobs-mine{width:300px;display:flex;flex-direction:column;gap:8px;padding:30px 16px 12px;background:var(--paper);position:relative;box-shadow:0 4px 10px #0008}
+.jobs-mine:before{content:"";position:absolute;top:-8px;left:90px;width:120px;height:28px;border-radius:6px 6px 2px 2px;background:linear-gradient(#e8e8e8 45%,#8d8d8d);box-shadow:0 3px 4px #0006}
+.jobs-mine h3{font:400 34px/1 Gabriola,serif;border-bottom:3px double #3b2a1c}
+.jobs-mine ul{list-style:none;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.jobs-mine li{border-bottom:2px dashed #8b7355;padding-bottom:8px;display:flex;flex-direction:column;gap:4px}
+.jobs-mine li h4{font:700 18px/1.2 "Ink Free","Segoe Print",cursive}
+.jobs-mine li div{display:flex;gap:7px;flex-wrap:wrap}
+.jobs-mine .jobs-drop{align-self:flex-end;background:none;box-shadow:none;color:#7a1f14;text-decoration:underline;padding:0}
+.jobs-mine .jobs-drop:hover{background:none}
+.jobs-now{color:#1d5b33;font-weight:700}
+.jobs-last{margin-top:auto;border:2px solid #7a1f14;color:#7a1f14;padding:5px 8px;rotate:-1deg}
+.jobs-say{color:#8a1508;font-weight:700}
+.jobs-bare{grid-column:1/-1}
+.jobs-board .jobs-bare{align-self:start;justify-self:center;background:var(--paper);padding:10px 16px}
+.jobs-fantasy,.jobs-historical{--frame:#24150c;--back:#6a4527;--paper:#ecdcb4}
+.jobs-fantasy .jobs-board,.jobs-historical .jobs-board{background:repeating-linear-gradient(90deg,transparent 0 118px,#1c0e05 118px 122px,#ffdca022 122px 124px),repeating-linear-gradient(176deg,#0000 0 9px,#2a150722 9px 11px),var(--back)}
+.jobs-fantasy .jobs-note{background-color:#ecdcb4;background-image:radial-gradient(ellipse at 50% 40%,#0000 55%,#8a5a2455)}
+.jobs-fantasy .jobs-note:before{width:11px;height:11px;background:#33302c}
+.jobs-fantasy .jobs-mine:before{background:linear-gradient(#7a5530,#3a2410)}
+.jobs-scifi{--frame:#141a22;--back:#2c3846;--paper:#dfeaea}
+.jobs-scifi .jobs-board{background:radial-gradient(circle,#8fa3b8 2px,#0000 3px) 0 0/90px 90px,repeating-linear-gradient(0deg,#0000 0 88px,#10151c 88px 90px),var(--back)}

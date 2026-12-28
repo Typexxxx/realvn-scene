@@ -59,13 +59,16 @@ export function applyFacts(s, facts) {
   }
 }
 
-export function applyPlaces(s, facts, out) {
+const placeKey = n => String(n).toLowerCase().replace(/^the\s+/, '').trim()
+
+/** `been`: where the story was before this reply; with the first reply, where it is. None of them is news. */
+export function applyPlaces(s, facts, out, been = []) {
   if (!s.settings.places) return
   for (const f of facts) {
     const name = clip(f.name, 60)
     if (!name || s.places.some(p => same(p.name, name))) continue
     s.places = [...s.places, { name, text: clip(f.text, 200) }].slice(-60)
-    notice(s, out, 'place', `New place: ${name}`)
+    if (!been.some(p => placeKey(p).startsWith(placeKey(name)))) notice(s, out, 'place', `New place: ${name}`)
   }
 }
 

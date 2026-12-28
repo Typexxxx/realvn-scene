@@ -1,0 +1,42 @@
+:where(.calendar-wall,.calendar-wall *){box-sizing:border-box;margin:0;padding:0}
+:where(.calendar-wall button){background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.calendar-wall{width:1180px;height:720px;display:grid;grid-template-columns:820px 1fr;gap:26px;padding:12px 8px;color:#2a1a12;font:17px/1.35 "Candara",sans-serif}
+.calendar-sheet{position:relative;background:#f7efdc;padding:0 18px 14px;box-shadow:0 24px 50px rgba(0,0,0,.65),3px 3px 0 #d9cdb0,6px 6px 0 #c4b697;display:flex;flex-direction:column}
+.calendar-rings{display:flex;justify-content:space-around;height:20px}
+.calendar-rings i{width:11px;height:30px;margin-top:-10px;border-radius:6px;border:3px solid #8d8a84;border-bottom-color:#d8d4cc;background:#2a1a12;position:relative;z-index:1}
+.calendar-view{position:relative;height:118px;margin:2px 0 0}
+.calendar-view svg{width:100%;height:100%;fill:#140c1f}
+.calendar-view circle{fill:#ffdfa8}
+.calendar-view h2{position:absolute;left:20px;top:2px;font:400 48px/1.3 "Gabriola",serif;color:#fff6e2;text-shadow:0 2px 6px #000}
+.calendar-view small{font:16px "Yu Gothic";margin-left:12px;color:#ffdfa8}
+.calendar-wall button{cursor:pointer}
+.calendar-turn{display:flex;justify-content:space-between;padding:5px 2px}
+.calendar-turn button{font-size:17px;color:#8a2146}
+.calendar-turn button:disabled{opacity:.3;cursor:default}
+.calendar-grid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:24px repeat(4,1fr);border:solid #8b6a45;border-width:1.5px 0 0 1.5px;min-height:0}
+.calendar-grid>i{font:700 16px/22px "Candara";text-align:center;border:solid #8b6a45;border-width:0 1.5px 1.5px 0;background:#e8d9b5}
+.calendar-wall .calendar-day{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:0;padding:3px 6px;border:solid #8b6a45;border-width:0 1.5px 1.5px 0;color:#2a1a12;text-align:left}
+.calendar-day b{font:400 28px/1 "Gabriola"}
+.calendar-day span,.calendar-day em{font-size:16px;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.calendar-day em{font:19px/1.1 "Gabriola";color:#a3261f;-webkit-line-clamp:1}
+.calendar-past b{color:#76644d}
+.calendar-past{background:linear-gradient(to top right,transparent 49.4%,rgba(139,106,69,.3) 50%,transparent 50.6%)}
+.calendar-wall .calendar-day[aria-pressed=true]{background-color:#ffe3ab}
+.calendar-ring{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#c22a1c;stroke-width:3;stroke-linecap:round;pointer-events:none}
+.calendar-ring path{vector-effect:non-scaling-stroke}
+.calendar-slip{position:relative;align-self:start;max-height:660px;margin-top:26px;overflow:auto;scrollbar-width:thin;background:#fbe9a9;padding:30px 24px 22px;rotate:1.2deg;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.calendar-slip:before{content:"";position:absolute;top:7px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#a3261f;box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),3px 5px 4px rgba(0,0,0,.35)}
+.calendar-slip h3{font:400 36px/1.2 "Gabriola"}
+.calendar-slip h4{font:400 28px/1.3 "Gabriola";color:#8a2146;margin-top:14px;border-top:2px dashed #8b6a45}
+.calendar-slip ul{padding-left:20px}
+.calendar-week{color:#6d4a2c;margin-bottom:8px}
+.calendar-line{font:24px/1.3 "Gabriola";margin-bottom:8px;overflow-wrap:anywhere}
+.calendar-none{font-style:italic;color:#6d5a35}
+.calendar-own{display:flex;gap:8px;justify-content:space-between;color:#a3261f;font:23px/1.3 "Gabriola";margin-top:8px}
+.calendar-own button{font:16px "Candara";color:#6d4a2c;border-bottom:1px dashed;flex:none;align-self:center}
+.calendar-slip input{width:100%;margin-top:12px;font:23px "Gabriola";border:0;border-bottom:2px solid #2a1a12;background:rgba(255,255,255,.45);padding:0 6px}
+.calendar-slip form button{margin-top:10px;background:#8a2146;color:#fff6e2;padding:4px 16px;border-radius:2px 9px 3px 8px}
+.calendar-error{color:#a3261f}
+.calendar-view{box-shadow:inset 0 -34px 40px -22px rgba(20,8,30,.75)}
+.calendar-view svg{display:none}
+.calendar-view{background:linear-gradient(90deg,rgba(20,8,30,.82),rgba(20,8,30,.35) 40%,transparent 62%),var(--view) center 38%/cover!important}

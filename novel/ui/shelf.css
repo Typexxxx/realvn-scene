@@ -1,0 +1,340 @@
+*{box-sizing:border-box;margin:0;padding:0}
+button,input{font:inherit;color:inherit;background:none;border:0;text-align:left}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #ffd98a;outline-offset:4px}
+/* the painting behind everything */
+@keyframes fade{from{opacity:0}}
+@keyframes come{from{opacity:0;translate:-34px 0}}
+/* left: logo and menu */
+.logo{position:absolute;left:52px;top:34px;width:340px;height:196px;overflow:visible;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.menu{position:absolute;left:64px;bottom:44px;display:grid;gap:2px}
+.menu button{position:relative;display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:13px;font:400 33px/1.3 "Gabriola",serif;text-shadow:0 2px 9px #05030f,0 0 3px #05030f;transition:translate .2s,color .2s}
+.menu small{font:500 13px/1 "Yu Gothic";color:#ffdfa8;opacity:.8}
+.menu q{grid-column:1/3;quotes:none;font:400 17px/1.2 "Candara";margin:-9px 0 12px;opacity:.95}
+.menu svg{position:absolute;left:-31px;top:.42em;width:18px;height:22px;opacity:0;translate:-8px 0;transition:.2s}
+.menu button:hover,.menu button:focus-visible{translate:12px 0;color:#ffe3ab;outline:0}
+.menu button:hover svg,.menu button:focus-visible svg{opacity:1;translate:0 0}
+.menu button:first-child{font-size:50px;line-height:1.15}
+.say{position:absolute;left:64px;bottom:16px;font-size:16px;color:#ffdfa8}
+/* right: the shelf */
+.case{position:absolute;right:24px;top:20px;width:818px;bottom:20px;animation:fade .35s}
+.tools{display:flex;align-items:center;gap:22px;height:38px;margin:0 10px;text-shadow:0 1px 5px #05030f}
+.tools label{flex:1;display:flex;align-items:center;gap:9px;border-bottom:1.5px solid rgba(255,223,168,.6)}
+.tools label:focus-within{border-color:#ffdfa8}
+.tools input{flex:1;height:34px;font-size:18px;outline:0}
+.tools input::placeholder{color:rgba(255,255,255,.78)}
+.tools svg{width:18px;flex:none}
+.sort{display:flex;gap:16px}
+.sort button{opacity:.8;padding:3px 0;border-bottom:2px solid transparent}
+.sort button.on{opacity:1;color:#ffdfa8;border-color:#ffdfa8}
+.frame{position:absolute;inset:48px 0 0;border-radius:5px;padding:15px;background:var(--wood) 0 0/700px,#6b3d22;background-blend-mode:multiply;box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,214,160,.65),inset 0 0 0 1px rgba(40,16,6,.8),inset 0 0 26px rgba(20,6,0,.5)}
+.wood{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;background:linear-gradient(90deg,rgba(8,2,0,.7),transparent 8%,transparent 92%,rgba(8,2,0,.7)),var(--wood) 120px 60px/900px,#3a1d10;background-blend-mode:normal,multiply,normal;background-attachment:local,local,scroll;box-shadow:inset 0 0 0 2px rgba(20,6,0,.85);scrollbar-width:none}
+.row{position:relative;display:flex;align-items:flex-end;gap:1px;padding:18px 22px 0;background:radial-gradient(75% 90% at 50% 0,rgba(255,190,110,.24),transparent 70%),linear-gradient(180deg,rgba(6,1,0,.82),transparent 24%)}
+.row:after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;background:linear-gradient(180deg,rgba(255,205,145,.75) 0 1.5px,rgba(255,190,120,.12) 2px,rgba(30,8,0,.55) 100%),var(--wood) 0 40px/700px,#7c4828;background-blend-mode:normal,multiply,normal;box-shadow:0 9px 14px rgba(5,1,0,.75)}
+.row:before{content:"";position:absolute;left:0;right:0;bottom:0;height:13px;background:linear-gradient(0deg,rgba(5,1,0,.85),transparent)}
+.row+.row{margin-top:16px}.row:last-child{margin-bottom:16px}
+.row.front{justify-content:space-evenly}
+/* a volume from the side */
+.spine{position:relative;flex:none;width:var(--w);height:var(--h);border-radius:2px 2px 1px 1px;color:var(--ink);background:var(--base);transition:translate .2s cubic-bezier(.2,.8,.3,1),margin .2s;overflow:hidden}
+.spine:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.08) 9%,rgba(255,255,255,.34) 19%,rgba(255,255,255,.05) 36%,transparent 68%,rgba(0,0,0,.2) 88%,rgba(0,0,0,.55)),linear-gradient(180deg,rgba(255,235,200,.22),transparent 14%,transparent 80%,rgba(0,0,0,.3))}
+.spine:hover,.spine:focus-visible{translate:0 -13px;z-index:3;outline:0}
+.spine i{position:absolute;left:0;right:0;top:0;height:calc(var(--w)*1.18);background:var(--f) 50% 7%/190% no-repeat,var(--c);background-blend-mode:luminosity;border-bottom:2px solid var(--edge)}
+.spine.two:before{content:"";position:absolute;left:0;right:0;bottom:0;border-top:2px solid var(--edge);background:var(--c)}
+.spine.line:before{content:"";position:absolute;inset:7px 4px 50px;border:1.3px solid var(--ink);opacity:.55}
+.spine b{position:absolute;left:0;right:0;top:15px;bottom:50px;writing-mode:vertical-rl;display:flex;align-items:center;font-weight:inherit;white-space:nowrap;line-height:1}
+.spine.two b{top:12px;bottom:calc(39% + 5px)}
+.spine.two:before{height:39%}
+.spine.pic b{top:calc(var(--w)*1.18 + 9px)}
+.spine em{position:absolute;left:0;right:0;bottom:0;height:42px;background:var(--o);color:var(--oi);font:700 15px/40px "Bahnschrift";text-align:center;border-top:1px solid rgba(0,0,0,.25)}
+.spine em svg{width:13px;height:15px;vertical-align:-2px}
+.box{display:flex;gap:1px;padding:5px 5px 0;flex:none;border-radius:3px 3px 0 0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.18) 9%,transparent 30%,rgba(0,0,0,.45)),var(--c);margin:0 2px;transition:translate .2s;align-items:flex-end}
+.box:hover,.box:focus-visible{translate:0 -13px;outline:0}
+.box .spine{pointer-events:none}
+.lean{rotate:-5deg;transform-origin:100% 100%;margin-left:11px}
+/* bookshop divider between groups */
+.div{position:relative;flex:none;width:25px;height:236px;margin:0 3px;border-radius:7px 7px 0 0;background:linear-gradient(90deg,#c9bfae,#fffdf6 22%,#ece3d3 75%,#b3a794);color:#4a1f16;font:700 14px/25px "Yu Gothic","Candara";writing-mode:vertical-rl;padding-top:15px;box-shadow:-2px 0 4px rgba(0,0,0,.55)}
+/* a volume from the front */
+.cover{position:relative;flex:none;overflow:hidden;background-size:cover;background-position:var(--bp,50%) 50%;border-radius:2px 4px 4px 2px;width:var(--cw);height:calc(var(--cw)*1.42);font-size:calc(var(--cw)/10);color:#fff;display:block;box-shadow:3px 0 0 -1px #e9dfcf,4px 1px 0 -1px #a99c88,5px 5px 13px rgba(0,0,0,.8);transition:translate .2s cubic-bezier(.2,.8,.3,1)}
+.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,transparent),transparent 45%,var(--c) 96%);mix-blend-mode:hard-light}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.4) 1.5%,rgba(0,0,0,.34) 4.5%,rgba(255,255,255,.14) 6%,transparent 10%,transparent 70%,rgba(255,255,255,.2) 88%,transparent)}
+button.cover:hover,button.cover:focus-visible{translate:0 -11px;outline:0}
+.cover img{position:absolute;height:128%;left:var(--px);top:9%;filter:drop-shadow(0 0 .35em rgba(255,255,255,.35))}
+.cover.flip img{transform:scaleX(-1)}
+.cover b{position:absolute;left:7%;right:5%;top:4%;font-weight:inherit;-webkit-text-stroke:.24em var(--dark);paint-order:stroke fill;text-wrap:balance;filter:drop-shadow(0 .1em .15em rgba(0,0,0,.6))}
+.cover u{position:absolute;left:0;right:0;bottom:0;height:24%;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 18%),var(--o);color:var(--oi);text-decoration:none;padding:.55em .8em 0;font:700 .66em/1.25 "Yu Gothic","Candara";box-shadow:0 -2px 5px rgba(0,0,0,.45)}
+.cover u s{display:block;text-decoration:none;font:700 1.3em/1.3 "Bahnschrift"}
+.cover u q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;quotes:none}
+/* the little tag that names a spine */
+.tag{position:absolute;z-index:9;pointer-events:none;min-width:190px;max-width:300px;padding:9px 16px 10px;background:#fbf5ea;color:#2a1720;box-shadow:0 8px 22px rgba(0,0,0,.6);border-left:7px solid var(--c);opacity:0;transition:opacity .12s;font-size:16px;line-height:1.3}
+.tag b{display:block;font-weight:inherit;color:var(--c);filter:brightness(.8)}
+.tag.on{opacity:1}
+.none{padding:120px 60px;font:400 32px/1.3 "Gabriola";text-align:center}
+/* taken off the shelf */
+.book{position:absolute;right:62px;top:64px;width:838px;height:770px}
+.book .cover{position:absolute;left:0;top:92px;rotate:-2.5deg;z-index:2;box-shadow:4px 0 0 -1px #e9dfcf,6px 2px 0 -1px #a99c88,-6px 18px 50px rgba(0,0,0,.8)}
+.flap{position:absolute;right:26px;top:14px;width:458px;height:718px;rotate:1deg;transform-origin:0 50%;background:var(--paper),linear-gradient(90deg,rgba(60,25,35,.38),rgba(60,25,35,.05) 6%,transparent 12%),#f6efe9;background-blend-mode:multiply;color:#2a1c26;padding:40px 38px 0 50px;box-shadow:0 22px 60px rgba(0,0,0,.65)}
+.opening .cover{animation:pull .5s cubic-bezier(.2,.85,.25,1)}
+.opening .flap,.opening .tabs{animation:unfold .45s .2s cubic-bezier(.2,.85,.25,1) backwards}
+@keyframes pull{from{translate:var(--fx) var(--fy);scale:.42;rotate:0deg}}
+@keyframes unfold{from{transform:perspective(1400px) rotateY(-88deg)}}
+.flap h2{font-weight:inherit;color:var(--dark)}
+.flap .face{position:absolute;right:32px;top:30px;width:112px;height:112px;border-radius:50%;background:var(--f) 50% 9%/150% no-repeat var(--c);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--c),0 6px 14px rgba(40,10,20,.35)}
+.flap .sum{max-width:236px;min-height:78px;margin-top:8px;font-size:19px}
+.flap .q{font:italic 400 25px/1.25 "Gabriola";font-size:31px;margin:16px 0 12px;color:var(--dark)}
+.flap h3{font:400 30px/1.2 'Gabriola';color:var(--dark);margin:16px 0 2px}
+.bar{display:flex;gap:3px;margin:14px 0 6px}
+.bar i{flex:1;height:7px;background:#dccfc8;border-radius:1px}.bar i.d{background:var(--c)}
+.acts{position:absolute;left:50px;right:38px;bottom:34px;display:grid}
+.acts button{font:400 30px/1.5 "Gabriola";border-top:1.5px dotted #a8919a;transition:padding .15s,color .15s}
+.acts button:first-child{border:0;font-size:52px;line-height:1.2;color:var(--dark)}
+.acts button:hover,.acts button:focus-visible{padding-left:14px;color:var(--c);outline:0}
+.tabs{position:absolute;right:-12px;top:60px;display:grid;gap:7px;transform-origin:-420px 50%}
+.tabs button{width:40px;height:128px;writing-mode:vertical-rl;text-align:center;font:400 25px/40px "Gabriola";color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.4),transparent 30%),var(--c);filter:brightness(.68);border-radius:0 7px 7px 0;transition:width .15s,filter .15s}
+.tabs button.on{background:#f6efe9;color:var(--dark);filter:none}
+.tabs button:hover{filter:none}
+.list{position:absolute;left:50px;right:22px;top:132px;bottom:30px;overflow-y:auto;padding-right:14px;scrollbar-width:thin;scrollbar-color:var(--c) transparent;-webkit-mask:linear-gradient(#000 94%,transparent)}
+.list li{list-style:none;display:flex;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1.5px dotted #c3b0b5;font-size:19px}
+.list li>span:first-child{width:28px;text-align:right;font:700 16px "Bahnschrift";color:var(--c)}
+.list li.now{font-weight:700;color:var(--dark)}.list li.now:after{content:"You are here";margin-left:auto;font-size:15px;color:#fff;background:var(--c);padding:1px 9px;border-radius:9px;font-weight:400}
+.list li.later{opacity:.5}
+.list h4{font:400 28px/1.2 "Gabriola";margin:14px 0 4px;color:var(--dark)}.list h4:first-child{margin-top:0}
+.save{display:flex;gap:14px;width:100%;padding:8px 0;border-bottom:1.5px dotted #c3b0b5;font-size:16px;line-height:1.35;align-items:center}
+.save:hover{color:var(--c)}
+.save img{width:112px;height:66px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(40,10,20,.4);flex:none}
+.save b{font-size:18px;display:block}
+.back{position:absolute;left:12px;top:22px;font:400 27px/1.2 "Gabriola";text-shadow:0 1px 6px #05030f}
+.back:hover{color:#ffe3ab}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* the window: a 1600 x 900 stage scaled to fit, the painting covering whatever is left */
+html,body{height:100%;background:#0a0713;overflow:hidden}
+#back,#back>div{position:absolute;inset:0;overflow:hidden;--mx:0;--my:0}
+#fit,.pin{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1))}
+#back>.pin{inset:auto;left:50%;top:50%;overflow:visible}
+#stage{position:relative;width:1600px;height:900px;color:#fff;font:400 18px/1.45 "Candara","Yu Gothic",sans-serif;font-variant-numeric:lining-nums}
+#back .room{position:absolute;inset:-30px;background-size:cover;background-position:center;transform:translate(calc(var(--mx)*-9px),calc(var(--my)*-5px));animation:fade .7s}
+.who{position:absolute;left:500px;top:22px;height:1270px;transform:translate(calc(-50% + var(--mx)*12px),calc(var(--my)*5px));filter:drop-shadow(0 0 26px rgba(6,4,20,.55));animation:come .6s cubic-bezier(.2,.8,.2,1)}
+/* only the card's own picture: it melts into the room instead of standing as a cut-out */
+.who.card{top:0;width:640px;height:900px;object-fit:cover;object-position:50% 20%;filter:none;-webkit-mask:radial-gradient(50% 58% at 50% 42%,#000 55%,transparent 99%)}
+#back>.light{mix-blend-mode:soft-light;opacity:.3}
+#back>.shade{background:linear-gradient(90deg,rgba(7,5,20,.72) 0,rgba(7,5,20,.1) 27%,rgba(7,5,20,0) 42%,rgba(7,5,20,.7) 62%),linear-gradient(0deg,rgba(7,5,20,.62),transparent 40%)}
+#air{position:absolute;inset:0;pointer-events:none}
+.still .case{animation:none}
+.arrive{animation:arrive .9s cubic-bezier(.2,.85,.25,1)}
+@keyframes arrive{from{opacity:0;translate:46px -46px;rotate:9deg}55%{opacity:1}}
+
+/* covers made from the card's picture, or from nothing but the colour */
+.cover{display:block}
+.cover .fig{left:50%;transform:translateX(-50%);height:128%}
+.cover.flip .fig{transform:translateX(-50%) scaleX(-1)}
+/* an online picture is not cut out: its edges are softened instead */
+.cover.soft .fig{-webkit-mask:radial-gradient(56% 58% at 50% 45%,#000 60%,transparent 99%)}
+.cover b{overflow-wrap:anywhere}
+.cover.portrait{background-position:50% 20%}
+.cover.portrait:before{background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--c) 55%,transparent) 62%,var(--c) 90%)}
+.cover.portrait b{top:auto;bottom:26%;line-height:.98}
+.cover.plain{background:var(--paper),radial-gradient(90% 60% at 50% 40%,rgba(255,255,255,.3),transparent 70%),var(--c);background-blend-mode:multiply,normal,normal}
+.cover.plain:before{inset:4% 6% 27% 9%;background:none;mix-blend-mode:normal;border:1.5px solid rgba(255,235,200,.6);border-radius:2px}
+.cover.plain b{left:12%;right:9%;top:10%;text-align:center}
+.cover.plain svg{position:absolute;left:36%;width:30%;top:46%;color:#ffe3ab;opacity:.75}
+.gone{--c:#77726d!important;--dark:#3d3936!important;--base:#77726d!important;--o:#d6d1ca!important;--oi:#2c2926!important;--ink:#fff!important;--edge:#bbb5ae!important;filter:grayscale(1)}
+
+/* the flap */
+.body{position:absolute;left:50px;right:26px;top:36px;bottom:204px;overflow-y:auto;padding:4px 12px 0 0;scrollbar-width:thin;scrollbar-color:var(--c) transparent}
+.body h2{max-width:300px;overflow-wrap:anywhere;margin-top:-4px}
+.flap .body .face{right:16px;top:8px}
+.body.bare h2{max-width:none}.body.bare .sum{max-width:none}
+.body .sum{overflow-wrap:anywhere}
+.body .q{overflow-wrap:anywhere}
+.list li.now:after{white-space:nowrap}
+.list li>span+span{overflow-wrap:anywhere}
+.save .room-pic{width:112px;height:66px;border:3px solid #fff;box-shadow:0 2px 6px rgba(40,10,20,.4);flex:none;background:center/cover}
+
+/* one empty stand */
+.empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 90px}
+.stand{position:relative;width:250px;height:250px;margin-bottom:34px}
+.stand:before{content:"";position:absolute;left:35px;right:35px;top:0;bottom:30px;border:2px dashed rgba(255,223,168,.6);border-radius:3px 6px 6px 3px;background:rgba(10,3,0,.35)}
+.stand:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:22px;border-radius:3px;background:linear-gradient(180deg,rgba(255,205,145,.8) 0 2px,transparent 3px),var(--wood) 0 40px/700px,#7c4828;background-blend-mode:normal,multiply,normal;box-shadow:0 14px 20px rgba(0,0,0,.7)}
+.empty p{font:400 36px/1.3 "Gabriola";max-width:520px}
+.empty button{font:400 34px/1.4 "Gabriola";color:#ffdfa8;border-bottom:1.5px dotted #ffdfa8;margin-top:8px}
+
+/* slips of paper and the settings leaf */
+.paper{background:var(--paper),#f6efe9;background-blend-mode:multiply;color:#2a1c26;box-shadow:0 22px 60px rgba(0,0,0,.65);--c:#8a2146;--dark:#4d1830}
+.veil{position:absolute;left:-800px;right:-800px;top:-600px;bottom:-600px;background:rgba(7,5,20,.62);animation:fade .25s}
+.slip{position:absolute;left:50%;top:50%;width:600px;max-height:860px;overflow-y:auto;translate:-50% -50%;rotate:-.7deg;padding:28px 46px 30px;font:400 19px/1.45 "Candara","Yu Gothic",sans-serif;border-left:9px solid var(--c);animation:slip .35s cubic-bezier(.2,.85,.25,1)}
+@keyframes slip{from{opacity:0;translate:-50% -44%}}
+.paper h2,.paper h3{font-family:"Gabriola";font-weight:400;color:var(--dark);line-height:1.2}
+.paper h2{font-size:48px}.paper h3{font-size:30px;margin-top:8px}
+.go{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;border-top:1.5px dotted #a8919a;padding-top:6px}
+.go button{font:400 30px/1.4 "Gabriola";transition:color .15s,translate .15s}
+.go button:first-child{font-size:42px;color:var(--dark)}
+.go button:hover,.paper button:focus-visible{color:var(--c);outline:2px solid transparent;translate:6px 0}
+.field{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px dotted #a8919a;padding:4px 0}
+.field span{width:110px;flex:none;font:400 24px/1.3 "Gabriola";color:var(--dark)}
+.field input{flex:1;min-width:0;outline:0;height:32px;color:#2a1c26}
+.field:focus-within{border-bottom:2px solid var(--c)}
+.field input::placeholder{color:#8d7a83}
+.field button{color:var(--c);font-size:16px}
+.pick{display:flex;align-items:baseline;gap:14px;width:100%;padding:2px 0;border-bottom:1.5px dotted #c3b0b5}
+.pick span:first-child{width:110px;flex:none;font:400 27px/1.4 "Gabriola"}
+.pick[aria-pressed=true] span:first-child{color:#fff;background:var(--c);padding-left:10px;border-radius:0 9px 9px 0}
+.pick:hover span:first-child{color:var(--c)}.pick[aria-pressed=true]:hover span:first-child{color:#fff}
+.hint{min-height:1.4em;color:var(--c);font-size:17px}
+.moon{display:block;width:54px;height:66px;margin:6px auto 12px;color:var(--c);animation:sway 2.4s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-16deg}to{rotate:18deg}}
+.sheet{position:absolute;right:40px;top:28px;width:1160px;height:844px;overflow-y:auto;rotate:.6deg;padding:22px 52px 24px;animation:unfold .45s cubic-bezier(.2,.85,.25,1);transform-origin:0 50%}
+.sheet .go{position:sticky;bottom:-24px;margin:12px -52px -24px;padding:6px 52px 14px;background:#f4ece7;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#over{position:absolute;inset:0;z-index:20;pointer-events:none}#over>*{pointer-events:auto}
+
+/* deleting asks in place */
+.keep{position:relative}
+.keep .save{padding-right:70px}
+.del{font-size:16px;color:#8d6f7c}
+.keep .del{position:absolute;right:0;top:50%;translate:0 -50%}
+.del:hover,.del:focus-visible{color:var(--c);text-decoration:underline}
+.sure{display:flex;align-items:baseline;gap:18px;font-size:18px;color:var(--dark)}
+.sure button{font:400 27px/1.3 "Gabriola";border-bottom:1.5px dotted currentColor}
+.sure button:first-child{color:var(--c);margin-left:auto}
+.keep .sure{min-height:83px;align-items:center;border-bottom:1.5px dotted #c3b0b5}
+.acts{bottom:16px}
+.acts>.del,.acts>.sure{border-top:1.5px dotted #a8919a}
+.acts>button.del{font:400 17px/1.8 "Candara";color:#8d6f7c}
+.acts>button.del:hover,.acts>button.del:focus-visible{color:var(--c)}
+.acts .sure button{font:400 24px/1.2 "Gabriola";border-top:0}
+.acts .sure button:first-of-type{font-size:24px;color:var(--c)}
+
+/* settings: two pages of one leaf */
+.field input[type=range]{accent-color:var(--c)}
+.leaves{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.word{font:400 24px/1.3 "Gabriola";padding:0 11px;border-radius:9px}
+.word[aria-pressed=true]{color:#fff;background:var(--c)}
+.switch{display:grid;grid-template-columns:122px 1fr 38px;gap:10px;align-items:baseline;width:100%;padding:5px 0;border-bottom:1.5px dotted #c3b0b5;font-size:16px;line-height:1.3}
+.switch b{font:400 24px/1.3 "Gabriola";color:var(--dark)}
+.switch em{font:700 15px "Bahnschrift";text-align:center;color:#fff;background:var(--c);border-radius:2px}
+.switch[aria-checked=false] em{color:#6d5a64;background:#dccfc8}
+.switch[aria-checked=false] b,.switch[aria-checked=false] span{opacity:.6}
+
+/* the picture album: a wooden board with a paper leaf in it */
+.album{position:absolute;inset:20px 24px;border-radius:5px;padding:15px;background:var(--wood) 0 0/700px,#6b3d22;background-blend-mode:multiply;box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,214,160,.65),inset 0 0 0 1px rgba(40,16,6,.8);animation:fade .35s}
+.leaf{height:100%;display:flex;flex-direction:column;padding:10px 0 0;box-shadow:inset 0 0 0 1px rgba(40,16,6,.6)}
+.leaf header{display:flex;align-items:baseline;gap:40px;margin:0 44px;border-bottom:1.5px dotted #a8919a}
+.which{display:flex;gap:18px}
+.which button{font:400 27px/1.4 "Gabriola";border-bottom:2px solid transparent}
+.which button[aria-pressed=true]{color:var(--c);border-color:var(--c)}
+.away{margin-left:auto;font:400 30px/1.4 "Gabriola";color:var(--dark)}
+.away:hover{color:var(--c)}
+.prints{flex:1;overflow-y:auto;padding:14px 44px 30px;scrollbar-width:thin;scrollbar-color:var(--c) transparent}
+.prints .none{color:var(--dark)}
+.prints h3{margin:8px 0 10px}
+.scenes,.small{display:grid;gap:22px;margin-bottom:26px;align-items:start}
+.scenes{grid-template-columns:repeat(3,1fr)}
+.small{grid-template-columns:repeat(8,1fr);gap:16px}
+.print{display:block;min-width:0;padding:7px 7px 3px;background:#fff;box-shadow:0 3px 10px rgba(40,10,20,.35);text-align:center;font:400 20px/1.3 "Gabriola";rotate:-.6deg;transition:translate .15s}
+.print:nth-child(3n){rotate:.7deg}
+.print:hover,.print:focus-visible{translate:0 -5px}
+.print img{display:block;width:100%;aspect-ratio:1216/832;object-fit:cover;background:#dccfc8}
+.print.person img{aspect-ratio:2/3;object-fit:contain;background:#e6dad2}
+.small .print.room img{aspect-ratio:2/3}
+.print span{display:block;min-height:1.3em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.shot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:22px}
+.shot figure{padding:14px 14px 6px;animation:fade .25s}
+.shot img{display:block;width:auto;height:auto;min-width:300px;max-width:1360px;max-height:790px;object-fit:contain}
+.shot figcaption{display:flex;align-items:center;justify-content:space-between;gap:24px;font:400 28px/1.2 "Gabriola"}
+.shot small{display:block;font:400 16px/1.3 "Candara";color:#6d5a64}
+.shot button{font:400 30px/1.4 "Gabriola";color:var(--dark)}
+.shot>button{font:400 80px/1 "Gabriola";color:#ffdfa8;padding:30px 14px}
+
+/* ---- the other screens of the shelf, in the home page's materials (LOOK.md) ---- */
+.veil{background:radial-gradient(30% 36% at 50% 30%,rgba(176,104,48,.3),transparent),rgba(8,4,18,.66);backdrop-filter:blur(4px)}
+
+/* settings: two pages lying on the writing desk */
+.sheet.paper{color:#2a1c26;background:radial-gradient(60% 40% at 50% 0,rgba(255,190,110,.3),transparent 70%),var(--wood) 0 0/800px,#4a2614;background-blend-mode:normal,multiply,normal;border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,214,160,.6),inset 0 0 0 1px rgba(40,16,6,.8);rotate:0deg;padding:14px 30px 24px;scrollbar-width:thin;scrollbar-color:#8a5a30 transparent}
+.sheet>h2{color:#ffdfa8;text-shadow:0 2px 6px #05030f;margin:0 14px 6px}
+.sheet .leaves{gap:26px;align-items:start}
+.sheet .leaves>div{padding:16px 30px 24px;background:var(--paper),#f6efe4;background-blend-mode:multiply;box-shadow:0 2px 0 #d9ccba,0 14px 26px rgba(10,3,0,.6);rotate:-.45deg}
+.sheet .leaves>div+div{rotate:.55deg}
+.sheet .hint{color:#ffdfa8;padding:0 14px}
+.sheet .says{margin:4px 0;font-size:15px;color:#6d5763}
+.field.painters{flex-wrap:wrap;gap:2px 10px}
+[data-contrast] .sheet .says{color:#1a1016}
+.sheet.paper .go{margin:6px -30px -24px;padding:4px 44px 14px;border-top:1px solid rgba(255,214,160,.35);background:var(--wood) 0 40px/800px,#3a1d10;background-blend-mode:multiply}
+.sheet.paper .go button{color:#ffdfa8;text-shadow:0 2px 6px #05030f}
+
+/* the gallery: an album, its prints held with tape */
+.prints .print{position:relative;overflow:visible}
+.prints .print:before,.slots i:before{content:"";position:absolute;left:50%;top:-11px;width:62px;height:22px;translate:-50% 0;rotate:-4deg;background:rgba(232,206,142,.72);box-shadow:0 1px 3px rgba(40,10,20,.25);z-index:1}
+.prints .print:nth-child(3n):before{rotate:5deg}
+.slots{display:flex;justify-content:center;gap:54px;margin-top:44px}
+.slots i{position:relative;width:300px;aspect-ratio:4/3;background:#fdfaf3;box-shadow:0 6px 16px rgba(40,10,20,.28);rotate:-2.2deg}
+.slots i+i{rotate:1.6deg;translate:0 26px}.slots i+i+i{rotate:-.6deg;translate:0 6px}
+.slots i:after{content:"";position:absolute;inset:14px 14px 44px;background:repeating-linear-gradient(45deg,#e4d8cc 0 1px,#efe6dc 1px 9px)}
+.prints .none{padding-top:64px}
+
+/* before the first page: a title page with its ribbon */
+.slip:has([data-begin]):after{content:"";position:absolute;right:34px;top:0;width:28px;height:92px;background:linear-gradient(90deg,#5c1330,var(--c) 45%,#5c1330);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%)}
+
+/* writing the story: a pen at work */
+.ink{display:grid;gap:17px;margin:20px 34px 6px}
+.ink i{height:3px;border-radius:3px;background:#2f2a5e;transform-origin:0 50%;rotate:-.3deg;animation:ink 3.6s cubic-bezier(.4,.1,.5,1) infinite both}
+.ink i:nth-child(2){animation-delay:.9s;width:88%}.ink i:nth-child(3){animation-delay:1.8s;width:62%}
+@keyframes ink{0%{scale:0 1;opacity:1}28%,82%{scale:1 1;opacity:.85}100%{scale:1 1;opacity:0}}
+@media (prefers-reduced-motion:reduce){.ink i{animation:none}}
+/* room under the last line for the bar that stays; switches that look like little brass toggles */
+.sheet .leaves>div{padding-bottom:44px}
+.switch em{border-radius:10px;color:#3a2408;background:linear-gradient(#f3d58c,#c99a3e);box-shadow:inset 0 1px 0 #fff4cf,0 1px 2px rgba(40,10,0,.45)}
+.switch[aria-checked=false] em{background:#dccfc8;box-shadow:inset 0 1px 3px rgba(40,10,0,.35)}
+/* the album's leaf is dark kraft, so the prints stand out of it */
+.leaf.paper{color:#f6e9d2;background:radial-gradient(55% 45% at 50% 0,rgba(255,206,140,.28),transparent),var(--paper),#76573d;background-blend-mode:normal,multiply,normal;--dark:#ffe9bd;--c:#8a2146}
+.leaf header .away,.leaf header button{color:#ffdfa8}
+.leaf .prints .none{color:#f6e9d2}
+.prints .print{color:#2a1c26}
+.slots i:before{top:auto;left:auto;right:-9px;bottom:-9px;width:34px;height:34px;translate:0;rotate:0deg;background:linear-gradient(135deg,transparent 50%,#2a1a10 50%);box-shadow:none}
+/* the settings fit on the two pages without sliding under the bar */
+.sheet .leaves>div{padding:10px 30px 16px}
+.sheet .switch{padding:2px 0}
+.sheet .field{padding:2px 0}
+.sheet .field input::placeholder{color:#6d5763}
+.sheet h3{margin-top:2px}
+/* cork under the album */
+.leaf.paper{background:radial-gradient(55% 45% at 50% 0,rgba(255,206,140,.35),transparent),radial-gradient(circle at 30% 40%,rgba(40,16,4,.45) 0 1.5px,transparent 2px) 0 0/13px 11px,radial-gradient(circle at 70% 60%,rgba(255,220,170,.28) 0 1.5px,transparent 2px) 5px 3px/17px 19px,var(--paper),#8a623e;background-blend-mode:normal,normal,normal,multiply,normal;box-shadow:inset 0 0 40px rgba(30,10,0,.6)}
+
+/* how a story plays, on the side of its book */
+.body.how{bottom:24px;left:44px;right:20px;top:30px}
+.presets{display:flex;gap:8px;margin-top:10px}
+.mix{min-height:1.4em;color:var(--c);font-style:italic}
+.how .switch{grid-template-columns:130px 1fr 38px}
+.how .switch[aria-checked=false] span{opacity:.75}
+.slide{display:grid;grid-template-columns:130px 1fr;column-gap:10px;align-items:center;padding:4px 0;border-bottom:1.5px dotted #c3b0b5}
+.slide b{font:400 24px/1.2 "Gabriola";color:var(--dark)}
+.slide input{accent-color:var(--c);width:100%}
+.slide small{grid-column:2;display:flex;justify-content:space-between;font-size:13px}
+.tabs button[data-tab=how]{height:150px}
+/* no writer key yet */
+.firstkey{position:absolute;left:52px;top:232px;width:350px;padding:10px 18px 8px;rotate:-1deg;border-left:7px solid var(--c);font-size:17px;line-height:1.35;z-index:2}
+.firstkey button{font:400 27px/1.3 "Gabriola";color:var(--c);border-bottom:1.5px dotted currentColor}
+.nokey{margin:0 14px 8px;color:#ffdfa8;font-size:19px}
+.field textarea{flex:1;min-width:0;font:inherit;color:#2a1c26;background:none;border:0;outline:0;resize:none;field-sizing:content;overflow-wrap:anywhere;word-break:break-all}
+.looks{display:flex;flex-wrap:wrap;gap:4px 8px;padding:4px 0}
+.looks .word{font-size:22px}
+/* text size: the reading text grows; the painted volumes stay as they are */
+:root[data-size=large]{--tz:1.14}:root[data-size=huge]{--tz:1.28}
+.menu,.say,.firstkey,.sheet>h2,.sheet>.nokey,.sheet .leaves,.sheet .hint,.slip>*,.body>:not(.face),.list li,.list h4,.save,.tag,.prints h3,.print span,.empty p,.tools{zoom:var(--tz,1)}
+/* strong contrast */
+[data-contrast] #back>.shade{background:rgba(5,3,14,.6)}
+[data-contrast] #stage .paper{--c:#6d0f30;--dark:#2a0414;color:#000}
+[data-contrast] #stage .sheet.paper,[data-contrast] #stage .leaf.paper{--dark:#2a0414;color:#000}
+[data-contrast] #stage .leaf.paper{--c:#ffdfa8;--dark:#fff;color:#fff;background:#2b170c}
+[data-contrast] :is(.flap,.sheet .leaves>div){background:#fff;color:#000}
+[data-contrast] :is(.del,.shot small,.switch span,.slide small,.field input::placeholder){color:#1a1016!important;opacity:1}
+[data-contrast] :is(.switch[aria-checked=false] b,.switch[aria-checked=false] span,.list li.later){opacity:.9}
+[data-contrast] .menu{background:rgba(5,3,14,.75);padding:4px 16px 4px 34px;margin-left:-34px}
+/* calm motion */
+[data-calm] *,[data-calm] *:before,[data-calm] *:after{animation:none!important;transition:none!important}
+/* a sign wherever a colour said it */
+[data-shapes] [aria-pressed=true]:not(.people-photo,.pick):before,[data-shapes] .pick[aria-pressed=true] span:first-child:before{content:"\2713\00a0"}
+[data-shapes] .tabs .on:before{content:"\25b8\00a0"}
+[data-shapes] .bar i.d{height:9px;background:repeating-linear-gradient(45deg,var(--c) 0 3px,#fff 3px 5px)}
+:root[data-size=huge] .field span{width:88px}
+/* huge letters need the whole page; the cover beside it shows the same face */
+html[data-size=huge] .flap .body .face{display:none}
+html[data-size=huge] .body h2,html[data-size=huge] .body .sum{max-width:none}

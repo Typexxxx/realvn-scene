@@ -1,0 +1,39 @@
+.make-room{width:1180px;height:720px;display:flex;gap:16px;padding:16px;box-sizing:border-box;font:17px/1.25 Candara,sans-serif;color:#2b1d10;--top:#c99a63;--line:#7a4f2a44;--edge:#5a3517;--cloth:#f3ead6;--check:#c4473a55;--paper:#fffaf0;background:var(--edge)}
+.make-room *{box-sizing:border-box;margin:0;padding:0}
+.make-table{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 18px 16px;background:repeating-linear-gradient(90deg,#0000 0 137px,var(--line) 137px 141px),repeating-linear-gradient(178deg,#0000 0 13px,var(--line) 13px 15px),var(--top);box-shadow:inset 0 0 50px #0007}
+.make-table h2{font:400 38px/1.2 Gabriola,serif;background:var(--paper);padding:0 28px;rotate:-1deg;box-shadow:0 3px 6px #0006}
+.make-mat{width:100%;height:240px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(90deg,var(--check) 50%,#0000 0) 0 0/56px 100%,linear-gradient(var(--check) 50%,#0000 0) 0 0/100% 56px,var(--cloth);border:6px solid var(--cloth);box-shadow:0 8px 16px #0008;rotate:.5deg}
+.make-mat p,.make-none{background:var(--paper);padding:8px 18px}
+.make-things{flex:1;min-height:0;width:100%;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:14px 22px;padding:8px}
+.make-room button{font:700 17px Candara,sans-serif;cursor:pointer;border:0;color:#fff6e4;background:#3b2416;padding:6px 12px;box-shadow:0 2px 0 #0008}
+.make-room button:hover{background:#8a3818}.make-room button:disabled{opacity:.6;cursor:default}
+.make-room button:focus-visible,.make-room textarea:focus-visible{outline:3px solid #ffd45c;outline-offset:2px}
+.make-room .make-thing{width:132px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;box-shadow:none;color:inherit;padding:2px}
+.make-room .make-thing:hover{background:none;translate:0 -4px}
+.make-art{width:88px;height:88px;filter:drop-shadow(7px 9px 4px #0007)}
+.make-art path{stroke:#241408;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.make-thing span{background:var(--paper);padding:2px 8px;box-shadow:0 2px 4px #0005;font:700 16px/1.2 "Segoe Print",cursive;color:#2b1d10}
+.make-side{width:320px;display:flex;flex-direction:column;gap:18px}
+.make-slip{display:flex;flex-direction:column;gap:12px;padding:18px 18px 12px;background:repeating-linear-gradient(#0000 0 29px,#8fb1cc77 29px 30px),var(--paper);box-shadow:0 6px 12px #0008;rotate:1deg}
+.make-slip label{font:400 34px/1.2 Gabriola,serif}
+.make-slip textarea{display:block;width:100%;resize:none;background:transparent;border:0;border-bottom:2px dotted #3b2416;font:700 19px/30px "Ink Free","Segoe Print",cursive;color:#18315c}
+.make-slip textarea::placeholder{color:#6d5c40}
+.make-kinds{display:flex;gap:6px;justify-content:space-between}
+.make-kinds button[aria-pressed=true]{background:#fff;color:#8a1508;box-shadow:inset 0 0 0 3px #8a1508;rotate:-3deg}
+.make-slip .make-go{font-size:20px;padding:9px}
+.make-say{color:#8a1508;font-weight:700;min-height:22px}
+.make-last{padding:14px 18px;background:var(--paper);box-shadow:0 6px 12px #0008;rotate:-1.5deg;display:flex;flex-direction:column;gap:5px}
+.make-last em{align-self:flex-end;border:3px double;padding:0 10px;text-transform:uppercase;font-style:normal;font-weight:700;rotate:6deg;color:#1d5b33}
+.make-plain em{color:#1f4d80}.make-spoiled em{color:#8a1508}
+.make-last h3{font:700 20px/1.3 "Segoe Print",cursive}
+.make-fantasy{--top:#6b4526;--line:#1c0e05aa;--edge:#24150c;--cloth:#b79a6c;--check:#0000;--paper:#eeddb2}
+.make-historical{--top:#8a5c38;--line:#2a150766;--edge:#33190c;--cloth:#e8dcc0;--check:#33558844;--paper:#f3e6c6}
+.make-scifi{--top:#3a4656;--line:#0f151ccc;--edge:#141a22;--cloth:#5b6b7d;--check:#0000;--paper:#e2eded}
+
+/* a worn table with real grain, a cloth that casts a shadow, a card taped down */
+.make-room .make-table{background:radial-gradient(60% 55% at 46% 6%,rgba(255,214,150,.45),transparent 75%),var(--wood,none) 0 0/900px,repeating-linear-gradient(90deg,#0000 0 137px,var(--line) 137px 141px),var(--top);background-blend-mode:normal,multiply,normal,normal}
+.make-room .make-mat{width:92%;rotate:-.8deg;box-shadow:0 10px 18px rgba(30,10,0,.55),inset 0 0 36px rgba(90,40,20,.25)}
+.make-slip{position:relative}
+.make-slip:before{content:"";position:absolute;left:50%;top:-12px;width:96px;height:26px;translate:-50% 0;rotate:-5deg;background:rgba(232,206,142,.8);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+/* faint rings where things have stood on this table */
+.make-room .make-things{background:radial-gradient(circle at 22% 38%,transparent 0 44px,rgba(255,232,190,.2) 46px 49px,transparent 52px),radial-gradient(circle at 61% 66%,transparent 0 34px,rgba(40,14,0,.28) 36px 40px,transparent 43px),radial-gradient(circle at 80% 28%,transparent 0 25px,rgba(255,232,190,.16) 27px 29px,transparent 32px)}

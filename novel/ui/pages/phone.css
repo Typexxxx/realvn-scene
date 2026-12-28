@@ -1,0 +1,92 @@
+:where(.phone-scene,.phone-scene *,.phone-desk,.phone-desk *){box-sizing:border-box;margin:0;padding:0}
+:where(.phone-scene button,.phone-desk button){background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.phone-scene,.phone-desk{width:1180px;height:720px;font:17px/1.35 "Candara",sans-serif}
+
+/* the handset, lying a little crooked on the scene */
+.phone-scene{display:grid;place-items:center}
+.phone-body{position:relative;width:404px;height:708px;padding:14px;border-radius:52px;background:#16131c;box-shadow:inset 0 0 0 2px #8d879c,inset 0 0 0 6px #2b2735,0 30px 60px rgba(0,0,0,.7),-14px 18px 30px rgba(0,0,0,.4);rotate:-2deg}
+.phone-body:before,.phone-body:after{content:"";position:absolute;width:6px;border-radius:3px;background:#6d6880}
+.phone-body:before{left:-5px;top:130px;height:92px}
+.phone-body:after{right:-5px;top:180px;height:60px}
+.phone-screen{height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:40px;background:#f3ece2;color:#1f1830;padding-bottom:22px}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:10px 26px 6px;font-size:16px}
+.phone-ear{width:96px;height:22px;border-radius:12px;background:#16131c}
+.phone-screen h2{font:400 36px/1.2 "Gabriola",serif;padding:0 22px}
+.phone-head{display:flex;align-items:center;border-bottom:2px solid #c9bba8;padding:0 14px}
+.phone-head button{font-size:18px;color:#8a2146}
+.phone-head h2{padding:0 14px}
+.phone-list,.phone-screen .phone-thread{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:6px 16px}
+.phone-contact{text-align:left}
+.phone-contact{display:flex;gap:12px;align-items:center;width:100%;padding:9px 4px}
+.phone-screen .phone-contact{border-bottom:1.5px solid #d8ccba}
+.phone-contact i{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px 4px;background:#3a3f8f;color:#fff4dd;font:400 28px/1 "Gabriola"}
+.phone-contact span{flex:1;min-width:0}
+.phone-contact b{display:block;font-size:19px}
+.phone-contact small{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#5d5268}
+.phone-contact em{min-width:26px;height:26px;border-radius:13px;background:#c2255c;color:#fff;font:700 16px/26px "Candara";text-align:center}
+.phone-msg{max-width:84%;margin:8px 0}
+.phone-msg p{overflow-wrap:anywhere;padding:7px 12px}
+.phone-msg small{font-size:16px;color:#6a5f75}
+.phone-screen .phone-msg p{border-left:4px solid #3a3f8f;background:#fff}
+.phone-screen .phone-from-you{margin-left:auto;text-align:right}
+.phone-screen .phone-from-you p{border-left:0;border-right:4px solid #c2255c;background:#fbe3e8}
+.phone-date{margin:8px 0;padding:5px 10px;border:1.5px dashed #2f6b4d;color:#23573d;text-align:center}
+.phone-missed{border-color:#a3261f;color:#a3261f}
+.phone-screen form{display:flex;gap:8px;align-items:flex-end;padding:8px 14px 0;border-top:2px solid #c9bba8}
+.phone-screen textarea{flex:1;resize:none;font:17px/1.3 "Candara";color:#1f1830;background:#fff;border:1.5px solid #9b8e9f;border-radius:4px 14px;padding:6px 10px}
+.phone-screen .phone-send{background:#3a3f8f;color:#fff;padding:8px 14px;border-radius:14px 4px}
+.phone-send:disabled{opacity:.6;cursor:default}
+.phone-nonumber,.phone-screen>.phone-none{padding:10px 18px;text-align:center}
+.phone-nonumber .phone-send{margin-top:8px}
+.phone-none{font-style:italic;padding:16px 4px}
+.phone-error{color:#a3261f;text-align:center;padding:0 14px;font-weight:700}
+.phone-homebar{position:absolute;left:50%;bottom:22px;width:120px;height:5px;margin-left:-60px;border-radius:3px;background:#16131c}
+.phone-scifi .phone-body{border-radius:12px 44px;background:#07161c;box-shadow:inset 0 0 0 2px #56e0e8,inset 0 0 0 7px #0d2a33,0 0 34px rgba(70,220,230,.35),0 30px 60px rgba(0,0,0,.7)}
+.phone-scifi .phone-screen{border-radius:6px 34px;background:#0c2129;color:#dffbff}
+.phone-scifi .phone-contact small,.phone-scifi .phone-msg small{color:#8fc4cc}
+.phone-scifi .phone-screen .phone-msg p,.phone-scifi textarea{background:#12323d;color:#dffbff}
+.phone-scifi .phone-screen .phone-from-you p{background:#2a1c3d}
+.phone-scifi .phone-head button,.phone-scifi .phone-error{color:#ff9ab8}
+.phone-scifi .phone-date{color:#8ff0b8;border-color:#8ff0b8}
+.phone-scifi .phone-ear,.phone-scifi .phone-homebar{background:#56e0e8;opacity:.6}
+
+/* the writing desk */
+.phone-desk{position:relative;display:grid;grid-template-columns:340px 620px 1fr;gap:18px;padding:22px;color:#2a1a12;border-radius:8px;background:repeating-linear-gradient(3deg,transparent 0 23px,rgba(20,6,0,.22) 24px 26px),#6b3d22;box-shadow:inset 0 0 0 3px #3a1d10,inset 0 0 90px rgba(20,6,0,.75),0 24px 60px rgba(0,0,0,.65)}
+.phone-pile{overflow:auto;scrollbar-width:none;min-height:0}
+.phone-desk h2{font:400 46px/1.2 "Gabriola",serif;color:#ffe3ab;text-shadow:0 2px 6px #000}
+.phone-desk h2 small{font:15px "Yu Gothic";margin-left:12px}
+.phone-pile>.phone-none{color:#ffe3ab}
+.phone-pile .phone-contact{position:relative;background:#e9d6ac;margin-bottom:10px;padding:12px 12px;rotate:-1.2deg;box-shadow:0 4px 8px rgba(15,4,0,.55)}
+.phone-pile .phone-contact:nth-of-type(even){rotate:1deg}
+.phone-pile .phone-contact:before{content:"";position:absolute;inset:0 0 62% 0;background:rgba(120,75,30,.17);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.phone-pile .phone-contact[aria-pressed=true]{background:#fff0c9;translate:10px 0}
+.phone-pile .phone-contact i{border-radius:50%;background:#8a1f1f;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 2px 2px 0 rgba(255,200,180,.35),0 2px 3px rgba(0,0,0,.4)}
+.phone-paper{display:flex;flex-direction:column;min-height:0;padding:22px 40px;background:#f4e6c4;box-shadow:inset 0 0 60px rgba(130,80,25,.35),0 12px 26px rgba(10,3,0,.65);rotate:.5deg}
+.phone-paper .phone-thread{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding-right:8px}
+.phone-paper .phone-msg{max-width:88%;font:25px/1.3 "Gabriola",serif}
+.phone-paper .phone-msg p{padding:2px 0}
+.phone-paper .phone-msg small{font:italic 16px "Candara"}
+.phone-paper .phone-from-you{margin-left:auto;color:#1d2a63;text-align:right}
+.phone-paper form{border-top:2px solid #8b6a45;padding-top:8px;text-align:right}
+.phone-paper textarea{display:block;width:100%;resize:none;border:0;font:25px/32px "Gabriola";color:#1d2a63;background:repeating-linear-gradient(transparent 0 31px,#b79a6c 31px 32px);background-attachment:local}
+.phone-paper .phone-send{background:#8a1f1f;color:#fff0d0;padding:6px 20px;border-radius:40% 45% 42% 48%;margin-top:6px}
+.phone-quill{align-self:end;width:150px;height:300px}
+.phone-feather{fill:#e9e2d2}
+.phone-shaft{stroke:#8b6a45;stroke-width:4;fill:none}
+.phone-ink{fill:#14182f;stroke:#8d97c9;stroke-width:2}
+.phone-neck{fill:#6d6880}
+
+/* left on the table, a charm on its strap */
+.phone-scene{position:relative}
+.phone-scene:before{content:"";position:absolute;left:230px;right:230px;top:30px;bottom:6px;border-radius:14px;rotate:-1.2deg;background:radial-gradient(60% 40% at 30% 8%,rgba(255,206,140,.4),transparent 70%),var(--wood,none) 0 0/700px,#6b3d22;background-blend-mode:normal,multiply,normal;box-shadow:0 26px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,214,160,.55)}
+.phone-scene:after{content:"";position:absolute;left:778px;top:462px;width:92px;height:128px;pointer-events:none;background:radial-gradient(circle at 70px 104px,#ffe3a0 0 4px,#d9a441 5px 17px,#8a5a14 18px 19px,transparent 20px),radial-gradient(ellipse 58px 88px at 8px 30px,transparent 0 94%,#c2405c 95% 100%,transparent 101%);filter:drop-shadow(0 6px 5px rgba(0,0,0,.5))}
+.phone-body{z-index:1}
+/* a phone somebody has had for a while: cream leather, paper name cards, a real table under it */
+.phone-scene:before{left:0;right:0;top:0;bottom:0;rotate:0deg;background:radial-gradient(circle at 80% 72%,transparent 0 58px,rgba(40,14,4,.4) 60px 64px,transparent 67px),radial-gradient(60% 55% at 34% 10%,rgba(255,206,140,.45),transparent 72%),var(--wood,none) 0 0/900px,#6b3d22;background-blend-mode:normal,normal,multiply,normal}
+.phone-body{background:linear-gradient(150deg,#efe2c8,#cdb58c);box-shadow:inset 0 0 0 2px #fbf3e0,inset 0 0 0 6px #b89a6c,inset 0 0 0 8px #e7d6b4,0 30px 60px rgba(0,0,0,.7),-14px 18px 30px rgba(0,0,0,.4)}
+.phone-body:before,.phone-body:after{background:#a98a5c}
+.phone-screen .phone-contact{margin:9px 0;padding:10px 12px;border:0;background:#fffdf7;box-shadow:0 3px 9px rgba(40,10,20,.22);rotate:-.8deg}
+.phone-screen .phone-contact:nth-child(even){rotate:.7deg}
+.phone-contact b{font:400 27px/1.1 "Ink Free","Segoe Print",cursive;color:#22305e}
+/* a wallpaper on the screen, so that a short list does not leave it bare */
+.phone-screen{background:linear-gradient(180deg,#f3ece2 36%,rgba(243,236,226,.62) 72%,rgba(243,236,226,.3)),url(../art/garden.webp) center bottom/cover}

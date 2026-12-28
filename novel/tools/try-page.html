@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One page of the play screen</title>
+<style>html,body{margin:0;height:100%;background:#1b1626 url(../ui/art/cafe.webp) center/cover;font-family:sans-serif}
+#sheet{position:absolute;left:210px;top:90px;width:1180px;height:720px;overflow:hidden}</style></head><body><div id="sheet"></div>
+<script type="module">
+// ?page=casino&do=[{...action},...]&setting=fantasy : a feature's real rules with its real page.
+import { pages, act, hear } from '../core/features/index.js'
+import { newGame } from '../../extension/engine/index.js'
+const q = new URLSearchParams(location.search), key = q.get('page')
+const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `../ui/pages/${key}.css`; document.head.append(css)
+const page = (await import(`../ui/pages/${key}.js`)).default
+const story = { id: 's', title: 'Last Orders', card: { name: 'Mira', description: '' }, settings: {}, plan: { title: 'Last Orders', premise: 'A cafe that never quite closes.', genre: 'mystery',
+  setting: q.get('setting') || 'modern', cast: [{ name: 'Mira', age: 52, role: 'runs the cafe', look: '', main: true }, { name: 'Tomas', age: 34, role: 'dock worker', look: '' }],
+  places: [['The Last Order', 'cafe'], ['Harbour steps', 'harbour'], ['Mira\'s flat', 'apartment'], ['Night market', 'market'], ['Saint Brannoc\'s', 'church'], ['The Blue Room', 'bar']].map(([name, kind]) => ({ name, kind, look: '' })),
+  chapters: ['The door left open', "Someone else's coat", 'What the till said'].map(title => ({ title, goal: '' })), opening: { place: 'The Last Order', time: 'late evening', situation: '' } } }
+let save = { id: 'a', storyId: 's', place: 'The Last Order', chapter: 0, game: { ...newGame({ seed: 7, main: 'Mira', player: 'Alex' }), place: 'The Last Order', present: ['Mira'] }, turns: [] }
+const el = document.querySelector('#sheet')
+const askAi = async () => q.get('answer') || ''
+const draw = () => { const all = pages(story, save); page.draw(el, all.find(p => p.key === key)?.data, { act: go, money: all.find(p => p.key === 'money')?.data, art: { rooms: {}, people: {} } }) }
+async function go(action) { const got = await act(story, save, key, action, { askAi }); save = got.save; draw(); return { error: got.error } }
+if (q.get('hidden')) {
+  const mins = Number(q.get('mins')) || 60
+  save = pages(story, save) && (await act(story, save, 'money', {})).save   // features start before the time passes
+  save = hear(story, { ...save, game: { ...save.game, mins: save.game.mins + mins } }, q.get('hidden'), mins).save
+}
+draw()
+for (const a of JSON.parse(q.get('do') || '[]')) await go(a)
+document.title = 'ready'
+</script></body></html>

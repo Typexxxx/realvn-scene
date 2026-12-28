@@ -1,0 +1,46 @@
+/* Four objects, one layout: newspaper (modern), terminal (scifi), chalk board (fantasy), ledger (historical). */
+.stocks-sheet { --paper: #e9e4d6; --ink: #1d1b18; --rule: #6d675a; --hi: #1d1b18; --hiink: #f3efe3; --stamp: #8c1c13;
+  box-sizing: border-box; width: 1180px; height: 720px; padding: 14px 28px; display: grid; grid-template: 104px minmax(0, 1fr) / 452px 1fr; column-gap: 28px;
+  background: var(--paper); color: var(--ink); font: 17px/1.3 Candara, sans-serif; box-shadow: 0 14px 40px #0009; }
+.stocks-sheet h1, .stocks-sheet h2, .stocks-sheet h3, .stocks-sheet p { margin: 0; }
+.stocks-head { grid-column: 1 / -1; text-align: center; border-bottom: 4px double var(--rule); }
+.stocks-head h1 { font: 46px/56px Gabriola, serif; }
+.stocks-sub { font-style: italic; }
+.stocks-purse { font-weight: 700; }
+.stocks-sheet h2 { font: 700 21px/1.5 Georgia, serif; }
+.stocks-list, .stocks-detail { padding-top: 6px; min-height: 0; }
+.stocks-detail { border-left: 1px solid var(--rule); padding-left: 0; margin-left: -14px; padding-left: 14px; }
+.stocks-cols, .stocks-row { display: grid; grid-template-columns: minmax(0, 1fr) 40px 76px 44px; gap: 6px; align-items: center; }
+.stocks-cols { font-size: 16px; border-bottom: 2px solid var(--ink); padding: 0 6px; }
+.stocks-cols span + span, .stocks-num { text-align: right; }
+.stocks-row { flex: none; width: 100%; min-height: 49px; padding: 3px 6px; border: 0; border-bottom: 1px solid var(--rule); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.stocks-row[aria-pressed="true"] { background: var(--hi); color: var(--hiink); }
+.stocks-list { display: flex; flex-direction: column; overflow-y: auto; }
+.stocks-name { font: 700 17px/1.15 Georgia, serif; overflow-wrap: anywhere; }
+.stocks-name small { display: block; font: 16px/1.15 Candara, sans-serif; }
+.stocks-num { font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stocks-sheet :focus-visible { outline: 3px solid var(--stamp); outline-offset: 1px; }
+.stocks-news { margin-top: 8px; }
+.stocks-news h2 { border-bottom: 2px solid var(--ink); }
+.stocks-news p { font-size: 16px; line-height: 1.2; margin-top: 3px; }
+.stocks-chart { display: block; fill: var(--ink); font: 16px Candara, sans-serif; }
+.stocks-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 4; }
+.stocks-axis, .stocks-tick { stroke: var(--ink); stroke-width: 1.5; }
+.stocks-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.stocks-last { font: 700 19px Georgia, serif; }
+.stocks-slip { position: relative; margin-top: 8px; padding: 8px 16px; border: 2px dashed var(--ink); }
+.stocks-slip h3 { font: 700 19px/1.4 Georgia, serif; }
+.stocks-slip input { width: 90px; margin-right: 14px; font: 19px Georgia, serif; background: none; color: inherit; border: 0; border-bottom: 2px solid var(--ink); text-align: center; }
+.stocks-go { min-width: 92px; margin-right: 8px; padding: 5px 12px; font: 700 17px Georgia, serif; background: var(--hi); color: var(--hiink); border: 2px solid var(--ink); cursor: pointer; }
+.stocks-go:disabled { background: none; color: inherit; border-style: dotted; cursor: default; }
+.stocks-sums { margin-top: 6px !important; }
+.stocks-said, .stocks-closed { min-height: 22px; color: var(--stamp); font-weight: 700; }
+
+.stocks-modern { border-top: 6px solid var(--ink); }
+.stocks-historical { --paper: #efe2c2; --ink: #33210f; --rule: #9b5a46; --hi: #4a2f17; --hiink: #f7ecd0; border: 14px solid #4a2417; padding: 6px 18px; }
+.stocks-fantasy { --paper: #1f3329; --ink: #eef0e6; --rule: #8ea596; --hi: #eef0e6; --hiink: #16261e; --stamp: #ffd479; border: 14px solid #6b4522; padding: 6px 18px; font-family: "Segoe Print", Candara, sans-serif; font-size: 16px; }
+.stocks-fantasy .stocks-name small, .stocks-fantasy .stocks-news p { font-family: Candara, sans-serif; font-size: 17px; }
+.stocks-fantasy h2, .stocks-fantasy h3, .stocks-fantasy .stocks-name { font-family: "Segoe Print", Georgia, serif; font-size: 17px; }
+.stocks-scifi { --paper: #07151b; --ink: #9ff0d8; --rule: #3b7a70; --hi: #9ff0d8; --hiink: #04110e; --stamp: #ffc14d; font-family: Consolas, monospace; font-size: 16px; border: 3px solid var(--rule); }
+.stocks-scifi h1, .stocks-scifi h2, .stocks-scifi h3, .stocks-scifi .stocks-name, .stocks-scifi .stocks-name small, .stocks-scifi .stocks-go, .stocks-scifi .stocks-chart { font-family: Consolas, monospace; }
+.stocks-scifi h1 { font-size: 34px; }

@@ -1,0 +1,26 @@
+:where(.journal-book,.journal-book *){box-sizing:border-box;margin:0;padding:0}
+:where(.journal-book button){background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.journal-book{position:relative;width:1180px;height:720px;display:grid;grid-template-columns:1fr 1fr;padding:16px 22px 24px;background:#1f4d47;border-radius:6px 16px 16px 6px;box-shadow:inset 0 0 0 2px #0b2824,inset 0 0 50px rgba(0,15,10,.7),0 24px 60px rgba(0,0,0,.65);color:#221b33;font:18px/32px "Candara",sans-serif}
+.journal-leaf{overflow:auto;scrollbar-width:thin;padding:14px 34px 30px 70px;background:linear-gradient(90deg,transparent 52px,rgba(190,60,70,.6) 52px 54px,transparent 54px),repeating-linear-gradient(#fbf5e4 0 31px,#b9c7da 31px 32px);background-attachment:local}
+.journal-leaf:first-child{border-radius:8px 0 0 8px;box-shadow:inset -40px 0 36px -26px rgba(50,30,10,.55),-4px 4px 0 #d8cfb8}
+.journal-leaf+.journal-leaf{box-shadow:inset 40px 0 36px -26px rgba(50,30,10,.55),4px 4px 0 #d8cfb8;border-radius:0 8px 8px 0}
+.journal-book h2{font:400 46px/64px "Gabriola",serif}
+.journal-book h2 small{font:15px "Yu Gothic";color:#8a2146;margin-left:12px}
+.journal-book h3{font:400 30px/32px "Gabriola",serif;color:#8a2146}
+.journal-book section{margin-bottom:32px}
+.journal-book ol{padding-left:24px}
+.journal-book ul{list-style:none}
+.journal-goals li{display:flex;gap:12px}
+.journal-goals svg{flex:none;width:24px;height:24px;margin-top:4px;overflow:visible;fill:none;stroke:#221b33;stroke-width:2;stroke-linecap:round}
+.journal-done span{text-decoration:line-through;color:#4f5a52}
+.journal-failed span{color:#8f2a24}
+.journal-book dt{font-weight:700;text-decoration:underline;text-decoration-color:#d79a3a;text-decoration-thickness:3px}
+.journal-book dd{padding-left:18px}
+.journal-none{font-style:italic;color:#5b5670}
+.journal-note{display:flex;gap:10px;align-items:flex-start}
+.journal-note p{flex:1;font:24px/32px "Gabriola";overflow-wrap:anywhere}
+.journal-book .journal-note button{color:#8a2146;font-size:16px;border-bottom:1px dashed}
+.journal-book textarea{width:100%;font:25px/32px "Gabriola";color:#221b33;background:rgba(255,240,190,.55);border:0;border-bottom:2px solid #221b33;padding:0 8px;resize:none;display:block}
+.journal-book form button{margin-top:8px;padding:0 18px;background:#1f4d47;color:#fbf5e4;border-radius:2px 9px 3px 8px}
+.journal-error{color:#a3261f}
+.journal-ribbon{position:absolute;left:50%;top:0;width:24px;height:712px;margin-left:8px;background:#b5341e;box-shadow:2px 2px 4px rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% 100%,50% 97%,0 100%);pointer-events:none}

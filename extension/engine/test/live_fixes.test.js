@@ -88,3 +88,21 @@ test('entries split by semicolons, as the writer does beside the story tag', () 
   assert.deepEqual([f.time, f.feel.map(x => x.name), f.status.length, f.risks.length], [240, ['Jonas', 'Petra'], 1, 1])
   assert.equal(f.feel[0].why, 'it came off; and it was clean') // a semicolon inside a sentence stays
 })
+
+test('the place the story is already in is not announced as new', () => {
+  let r = reply(game(), 'place Low Tide: a bar', { place: 'Low Tide' })
+  assert.deepEqual(r.notices.filter(n => n.kind === 'place'), [])
+  assert.equal(r.state.places.length, 1)
+  let s = run(game(), '')
+  r = reply(s, 'place The Harbour: wet stone', { place: 'Low Tide' })   // the one just left
+  assert.deepEqual(r.notices.filter(n => n.kind === 'place'), [])
+  r = reply(s, 'place Old Mill: dusty', { place: 'Old Mill' })
+  assert.deepEqual(r.notices.filter(n => n.kind === 'place').map(n => n.text), ['New place: Old Mill'])
+})
+
+test('the recap is asked for the reader: short, what happened, no advice', () => {
+  const r = step(run(game(), ''), { type: 'act', act: 'recap', reply: 'Heather sold the boat.' })
+  assert.match(r.asks[0].prompt, /reader/)
+  assert.match(r.asks[0].prompt, /no advice/i)
+  assert.match(r.asks[0].prompt, /Heather sold the boat\./)
+})

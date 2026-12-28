@@ -4,7 +4,11 @@ REALVN Scene turns a text roleplay chat into a visual novel. You keep chatting o
 
 The pictures are painted on your own PC by [ComfyUI](https://github.com/comfyanonymous/ComfyUI). The story text comes from an AI model you choose, through your own API key.
 
-> **The desktop app is currently being made.** This repository holds the browser extension, the SillyTavern add-on and the picture node. See [The desktop app](#the-desktop-app-is-currently-being-made).
+> **New: the desktop app**, in [`novel/`](novel/), turns a character card into a visual novel without a chat site. See [The desktop app](#the-desktop-app).
+
+![The desktop app: a story, with choices](docs/app-story.jpg)
+
+![The desktop app: the map](docs/app-map.jpg)
 
 This is a one-person hobby project at an early version (0.13.1). It is used on Windows 10 with an 8 GB NVIDIA card. Other setups are untested.
 
@@ -33,6 +37,7 @@ Janitor AI page            SillyTavern
 
 | Folder | What it is |
 |---|---|
+| `novel` | The desktop app |
 | `extension/janitor_extension` | Browser extension for Janitor AI (Chrome, Brave) |
 | `extension/sillytavern_addon`, `sillytavern_theme` | Add-on and theme for SillyTavern |
 | `extension/scene_core` | The game screen both of them share, and the build scripts |
@@ -107,23 +112,33 @@ python -m unittest discover -s extension/janitor_proxy/tests -p "test_*.py"
 python -m unittest discover -s extension/story_import -p "test_*.py"
 node --test "extension/engine/test/*.test.js"
 node --test "extension/scene_core/tests/*.test.js"
+node --test "novel/core/test/*.test.js"
 python extension/scene_core/build_package.py
 ```
 
 Some browser tests need Google Chrome and are skipped without it. The last command builds the installer folder and zip in `extension/dist`. `scene_core/build.py` copies the shared game screen into the extension and the add-on, so change `scene_core`, not the copies.
 
-## The desktop app is currently being made
+## The desktop app
 
-The next step is a Windows program that does not need a chat site. It is **not finished and not in this repository**. This much runs on my PC:
+`novel/` is a Windows program that needs no chat site. Drop a character card or a saved chat on it: an AI plans a story with chapters and writes it as you play, and your stories stand on a shelf. It has a map, a phone, a journal, jobs, shops, chess, a casino, a stock market and weather. Characters you export from Janitor AI with the extension come onto the shelf by themselves, with their chat.
 
-- import a character card, and an AI plans and writes a story with chapters
-- ComfyUI paints the scenes and characters
-- your stories stand on a manga shelf, one volume each
-- the people speak, with voices made on the PC
-- a map to walk around, a phone, work, shops, chess, a casino and a stock market, and weather over all of it
-- characters exported on Janitor with this extension come onto the shelf by themselves, with their chat
+It is early and has no installer yet. Its tests use stand-ins for the AI and for the pictures; the online picture services have not been tried for real.
 
-Still to do: a new look, an installer, and replacing one GPL part so that it can be shared. It will be added here when it is ready to try.
+### Start it
+
+You need [Node.js](https://nodejs.org). Keep the `extension` folder beside `novel`: the app uses its game rules.
+
+```
+cd novel
+npm install
+npm start
+```
+
+Then open **Settings**:
+
+- **Story writer:** an address, a model and your own key (OpenRouter or any OpenAI-style address).
+- **Pictures (optional):** ComfyUI with the picture node, or OpenRouter, Venice, RunPod or another OpenAI-style service with your own key. Online pictures are paid from your account, and their prompts go to that service. With an online service, nobody without a stated adult age is painted.
+- **Voices (optional, not included):** put the [Kokoro ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) files `model_quantized.onnx` and `tokenizer.json` in `novel/voices/model`, and the voice `.bin` files in `novel/voices/voice`.
 
 ## How it was built
 
@@ -131,6 +146,6 @@ I designed and directed the project, and the code was written with [Claude Code]
 
 ## Credits and licence
 
-My code is under the [MIT licence](LICENSE). Parts that come from other projects, with their licences, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Thanks to the makers of Emotica, jai-card-extractor, CLIP, CSD, the PixAI tagger and the DejaVu fonts.
+My code is under the [MIT licence](LICENSE). Parts that come from other projects, with their licences, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Thanks to the makers of Heartmorrow, Kokoro, Emotica, jai-card-extractor, CLIP, CSD, the PixAI tagger and the DejaVu fonts.
 
 Not connected to Janitor AI, SillyTavern, Chub, Civitai or Anthropic.

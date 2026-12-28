@@ -1,0 +1,89 @@
+.map-root { position: relative; display: flex; width: 1180px; height: 720px; font: 18px/1.35 Candara, sans-serif; color: var(--ink);
+  --ink: #3b2c28; --paper: #f7efdc; --wash: #fdf8ea; --roof: #d8745a; --leaf: #9cb57a; --sea: #b7d3d4; --accent: #b4332d; --hand: 'Segoe Print', Candara, sans-serif; }
+.map-old { --ink: #43240f; --paper: #e3c98f; --wash: #f1dfb0; --roof: #a2542c; --leaf: #8d8b4a; --sea: #b9b488; --accent: #86190f; --hand: Gabriola, Candara, serif; }
+.map-scifi { --ink: #a9ecff; --paper: #07182b; --wash: #0d2c48; --roof: #16567a; --leaf: #105a55; --sea: #0b3350; --accent: #ffb454; --hand: Bahnschrift, Candara, sans-serif; }
+.map-sheet { width: 840px; height: 720px; flex: none; background: var(--paper); box-shadow: 0 10px 30px #0008; }
+.map-modern .map-sheet { background: repeating-linear-gradient(#0000 0 23px, #7d9db52e 23px 24px), repeating-linear-gradient(90deg, #0000 0 23px, #7d9db52e 23px 24px), var(--paper); }
+.map-old .map-sheet { background: radial-gradient(ellipse at 45% 45%, #f0dcab 30%, #dfc083 70%, #a87d42); }
+.map-scifi .map-sheet { background: radial-gradient(ellipse at center, #0e2a47, #050d1a 85%); }
+
+.map-root path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.map-scifi .map-sheet path { filter: drop-shadow(0 0 3px #3fc8ff99); }
+.map-root .map-wash { fill: var(--wash); }
+.map-root .map-roof { fill: var(--roof); }
+.map-root .map-leaf { fill: var(--leaf); }
+.map-root .map-solid { fill: var(--ink); stroke-width: 1; }
+.map-root .map-sea { fill: var(--sea); stroke: none; }
+.map-root .map-ripple, .map-root .map-hair { stroke-width: .9; opacity: .55; fill: none; }
+.map-root .map-river-bank { stroke: var(--ink); stroke-width: 19; }
+.map-root .map-river { stroke: var(--sea); stroke-width: 15.5; }
+.map-root .map-frame { stroke-width: 3; }
+.map-root .map-road { stroke-width: 2.6; stroke-dasharray: 9 7; opacity: .75; }
+.map-scifi .map-road { stroke-dasharray: 2 8; stroke-width: 3.2; }
+.map-root .map-faint { opacity: .28; }
+.map-small { transform-box: fill-box; opacity: .55; }
+.map-small path { vector-effect: non-scaling-stroke; }
+.map-root .map-tuft { stroke-width: 1.2; opacity: .5; }
+.map-root .map-blip { stroke-width: 1; opacity: .4; }
+.map-root .map-grid { stroke-width: .6; opacity: .14; filter: none; }
+.map-star { fill: var(--ink); opacity: .5; }
+.map-orbit { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 9; opacity: .3; }
+.map-compass text { font: 700 16px var(--hand); fill: var(--ink); }
+.map-compass circle { fill: none; stroke: var(--ink); }
+
+.map-fog ellipse { fill: #fffdf4; opacity: .82; }
+.map-old .map-fog ellipse { fill: #f7ecce; }
+.map-scifi .map-fog ellipse { fill: #31506e; opacity: .6; }
+.map-root .map-curl { stroke-width: 1.3; opacity: .4; }
+.map-fog text { font: 700 24px var(--hand); fill: var(--ink); opacity: .65; }
+
+.map-place { cursor: pointer; outline: none; }
+.map-hit { fill: transparent; }
+.map-name { font: 700 16px var(--hand); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+.map-old .map-name { font: 700 17px 'Palatino Linotype', serif; font-style: italic; font-size: 17px; }
+.map-unvisited .map-icon { opacity: .65; }
+.map-place:hover .map-name, .map-place:focus-visible .map-name { text-decoration: underline; }
+.map-place:focus-visible .map-hit { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.map-root .map-ring { stroke: var(--accent); stroke-width: 2.6; }
+.map-you path { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+.map-you circle { fill: var(--paper); }
+.map-folk circle { fill: var(--wash); stroke: var(--accent); stroke-width: 2; }
+.map-folk text { font: 700 16px Candara, sans-serif; fill: var(--ink); }
+
+.map-root .map-town { opacity: .7; }
+.map-root .map-shut { stroke: var(--accent); stroke-dasharray: 3 11; opacity: .8; }
+.map-root .map-cross { stroke: var(--accent); stroke-width: 4; }
+.map-closed .map-icon { opacity: .4; }
+.map-sky { pointer-events: none; }
+.map-root .map-drop { stroke: #3d6488; stroke-width: 1.3; opacity: .6; }
+.map-scifi .map-drop { stroke: #bfe6ff; }
+.map-dim { fill: #1d2338; opacity: .22; }
+.map-flake { fill: #fff; stroke: #7f98ad; stroke-width: .8; }
+.map-mist { fill: #fff; opacity: .5; }
+.map-scifi .map-mist { fill: #7fa9c8; opacity: .25; }
+.map-root .map-cloud { fill: #fff; stroke-width: 1.2; opacity: .5; }
+.map-scifi .map-cloud { fill: #31506e; }
+.map-root .map-sun { stroke: #d9812b; stroke-width: 3; }
+
+/* the page of notes pinned beside the map */
+.map-note { box-sizing: border-box; width: 328px; margin: 14px 0 14px 12px; padding: 22px 24px; overflow-y: auto; background: var(--wash); box-shadow: 0 8px 22px #0007; transform: rotate(.6deg);
+  clip-path: polygon(0 1%, 12% 0, 31% .8%, 55% 0, 78% .9%, 100% 0, 99.2% 34%, 100% 68%, 99% 100%, 72% 99.2%, 46% 100%, 19% 99%, 0 100%, .8% 63%, 0 31%); }
+.map-scifi .map-note { border: 1px solid #4fc3ee; transform: none; clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
+.map-note p, .map-note h2, .map-note h3 { margin: 0 0 8px; }
+.map-jp { font: 16px 'Yu Gothic', sans-serif; letter-spacing: .5em; color: var(--accent); }
+.map-title { font: 30px/1.2 var(--hand); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.map-note h3 { font: 700 23px/1.3 var(--hand); margin-top: 16px; overflow-wrap: anywhere; }
+.map-kind { font-style: italic; }
+.map-note ul { margin: 10px 0; padding: 8px 0 8px 18px; border-block: 1px dashed var(--ink); }
+.map-photo { margin: 18px 4px 0; padding: 7px 7px 20px; background: #fffdf8; box-shadow: 0 3px 10px #0006; transform: rotate(-2deg); }
+.map-photo img { display: block; width: 100%; height: 160px; object-fit: cover; }
+.map-go { margin-top: 12px; padding: 8px 30px; font: 700 21px var(--hand); color: var(--accent); background: none; border: 3px double var(--accent); cursor: pointer; transform: rotate(-1.5deg); }
+.map-go:hover, .map-go:focus-visible { background: var(--accent); color: var(--wash); }
+.map-go:disabled { opacity: .5; }
+.map-alert { color: var(--accent); }
+.map-weather { font-style: italic; }
+.map-harsh { margin: 14px 0 0; padding: 4px 0 0; border: 0; border-top: 1px dashed var(--ink); font-size: 16px; }
+.map-harsh legend { padding: 0 6px 0 0; font: 700 17px var(--hand); }
+.map-harsh label { display: block; cursor: pointer; }
+.map-old .map-harsh legend { font-size: 22px; }
+.map-harsh input { accent-color: var(--accent); }
