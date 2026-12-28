@@ -51,3 +51,10 @@
 .shop-room .shop-shelf{border-image:linear-gradient(#b98150,#6b3d1c) 1;border-bottom-style:solid}
 /* stitched pockets in the bag, so that an empty one is still a bag */
 .shop-bag ul{position:relative;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(232,201,138,.5) 0 calc(50% + 1px),transparent 0),repeating-linear-gradient(180deg,transparent 0 116px,rgba(30,10,0,.45) 116px 120px,rgba(232,201,138,.5) 120px 122px,transparent 122px 130px);border-radius:10px}
+
+/* an empty bag still says what it is for */
+.shop-empty{margin:auto 8px;text-align:center;background:var(--paper);padding:14px 18px 18px;border-radius:12px 12px 3px 3px;rotate:-1.2deg;box-shadow:0 8px 16px #0007}
+.shop-empty div{display:flex;justify-content:center;gap:12px}
+.shop-empty .shop-art{width:72px;height:72px}
+.shop-empty h4{font:400 30px/1.2 Gabriola,serif}
+.shop-empty p{margin-top:6px}

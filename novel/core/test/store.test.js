@@ -104,3 +104,18 @@ test('ids cannot leave the folder', async (t) => {
   }
   assert.deepEqual(await readdir(dir), ['stories'])
 })
+
+test('a hand-damaged story or save is marked broken, and the folder names it', async (t) => {
+  const { dir, store } = await fresh(t)
+  const a = await store.addStory(card, source)
+  const file = join(dir, 'stories', a.id, 'story.json')
+  for (const text of ['{}', '[]', '{"id":"Mira","card":null}']) {
+    await writeFile(file, text)
+    assert.deepEqual(await store.story(a.id), { id: a.id, broken: true }, text)
+  }
+  await writeFile(file, '\ufeff' + JSON.stringify({ ...a, id: 'Other' })) // saved by Notepad, in a copied folder
+  assert.deepEqual(await store.story(a.id), a)
+  await store.putSave(save(a.id))
+  await writeFile(join(dir, 'stories', a.id, 'saves', 's1.json'), '{}')
+  assert.deepEqual(await store.saves(a.id), [{ id: 's1', broken: true }])
+})

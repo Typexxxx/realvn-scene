@@ -89,7 +89,8 @@ function start() {
     album: join(app.getPath('pictures'), 'RealVN'),
     config: json(join(root, '..', 'extension', 'janitor_proxy', 'config.json')), // read at run time, never copied
     noPaint: process.env.VN_NO_PAINT === '1',
-    janitor: process.env.VN_JANITOR ?? join(root, '..', 'extension', 'janitor_proxy', 'characters'),
+    janitor: join(root, '..', 'extension', 'janitor_proxy', 'characters'),
+    janitorFixed: process.env.VN_JANITOR,
     voice: {
       kokoro: openVoice({ files: join(root, 'voices'), dir: join(data, 'voices') }),
       python: join(root, '..', '..', 'python_embeded', 'python.exe'),

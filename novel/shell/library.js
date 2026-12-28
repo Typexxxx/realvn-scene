@@ -126,7 +126,7 @@ const isRouter = address => {
   } catch { return false }
 }
 
-export function openVn({ data, lock, config = {}, fetch = globalThis.fetch, noPaint = false, emit = () => {}, voice: tools = {}, janitor, album }) {
+export function openVn({ data, lock, config = {}, fetch = globalThis.fetch, noPaint = false, emit = () => {}, voice: tools = {}, janitor, janitorFixed, album }) {
   let session = null, speech = null
   const store = openStore(data)
   const pictures = join(data, 'pictures')
@@ -344,8 +344,9 @@ export function openVn({ data, lock, config = {}, fetch = globalThis.fetch, noPa
   }
 
   // Janitor exports come onto the shelf by themselves.
-  const exports = janitor && openJanitor({
-    dir: janitor, ledger: join(data, 'janitor.json'),
+  // The folder named in Settings replaces the usual one; a fixed one (VN_JANITOR) beats both.
+  const exports = (janitorFixed ?? janitor) && openJanitor({
+    dir: async () => janitorFixed ?? ((await store.settings()).characters || janitor), ledger: join(data, 'janitor.json'),
     async add(name, bytes, text) {
       // already imported by hand: the chat joins that book
       const { name: who, description } = readCard(bytes, name)
@@ -485,11 +486,11 @@ export function openVn({ data, lock, config = {}, fetch = globalThis.fetch, noPa
         const ai = keyed(all, kind)
         return { ...ai, key: !!(ai.key || keyOf(ai)), ...ai.key && !aiOf(all, kind).key && { shared: true } }
       }
-      return { player: all.player || '', plan: shown('plan'), write: shown('write'), comfy: all.comfy || COMFY, pictures: shownPictures(all), off: all.off || [], text: all.text || {}, look: { ...LOOK, ...all.look }, voice: await speech.voice() }
+      return { player: all.player || '', plan: shown('plan'), write: shown('write'), comfy: all.comfy || COMFY, characters: all.characters || '', pictures: shownPictures(all), off: all.off || [], text: all.text || {}, look: { ...LOOK, ...all.look }, voice: await speech.voice() }
     },
     async setSettings(part = {}) {
       const all = await store.settings()
-      for (const name of ['player', 'comfy']) if (typeof part[name] === 'string') all[name] = part[name].trim()
+      for (const name of ['player', 'comfy', 'characters']) if (typeof part[name] === 'string') all[name] = part[name].trim().replace(/^"(.*)"$/, '$1')  // Windows' "Copy as path" quotes it
       if (Array.isArray(part.off)) all.off = part.off.filter(k => typeof k === 'string')
       for (const [name, words] of [['speed', ['slow', 'normal', 'fast', 'instant']], ['auto', ['short', 'normal', 'long']]])
         if (words.includes(part.text?.[name])) all.text = { ...all.text, [name]: part.text[name] }
@@ -533,6 +534,7 @@ export function openVn({ data, lock, config = {}, fetch = globalThis.fetch, noPa
       }
       if (part.voice) all.voice = keptVoice(all.voice, part.voice)
       await store.putSettings(all)
+      if (typeof part.characters === 'string' && exports) exports.check()
       if (part.voice) await speech.refresh()
       return {}
     }

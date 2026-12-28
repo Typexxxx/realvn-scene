@@ -67,7 +67,7 @@ function book(i) {
 
 export function mockVn(count) {
   const books = Array.from({ length: count }, (_, i) => book(i))
-  const settings = { player: params.get('player') ?? '', plan: { url: 'https://openrouter.ai/api/v1', model: 'deepseek/deepseek-v4.1-flash', key: !params.has('nokey') }, write: { url: 'https://openrouter.ai/api/v1', model: 'deepseek/deepseek-v4.1-flash', key: false }, comfy: '', pictures: { service: params.get('painter') || 'comfy', adult: false, services: Object.fromEntries(['openrouter', 'venice', 'openai', 'runpod'].map(n => [n, { url: '', model: n === 'venice' ? 'wai-Illustrious' : '', key: false }])) }, off: ['stocks'], text: { speed: 'normal', auto: 'normal' }, voice: { engine: 'qwen', narrator: false, volume: 0.9, qwen: 'C:/Tools/qwen-voice/model' } }
+  const settings = { player: params.get('player') ?? '', plan: { url: 'https://openrouter.ai/api/v1', model: 'deepseek/deepseek-v4.1-flash', key: !params.has('nokey') }, write: { url: 'https://openrouter.ai/api/v1', model: 'deepseek/deepseek-v4.1-flash', key: false }, comfy: '', characters: '', pictures: { service: params.get('painter') || 'comfy', adult: false, services: Object.fromEntries(['openrouter', 'venice', 'openai', 'runpod'].map(n => [n, { url: '', model: n === 'venice' ? 'wai-Illustrious' : '', key: false }])) }, off: ['stocks'], text: { speed: 'normal', auto: 'normal' }, voice: { engine: 'qwen', narrator: false, volume: 0.9, qwen: 'C:/Tools/qwen-voice/model' } }
   if (params.has('look')) settings.look = { size: params.get('look'), contrast: true, calm: true, shapes: true }
   let stop
   const listeners = {}
@@ -96,7 +96,7 @@ export function mockVn(count) {
     },
     removeStory: async id => { books.splice(books.findIndex(b => b.id === id), 1); tell('library'); return {} },
     settings: async () => structuredClone(settings),
-    setSettings: async part => { for (const k of ['player', 'off', 'text', 'voice', 'look']) if (k in part) settings[k] = part[k]; return {} },
+    setSettings: async part => { for (const k of ['player', 'characters', 'off', 'text', 'voice', 'look']) if (k in part) settings[k] = part[k]; return {} },
     quit: async () => {},
     on: (name, fn) => { (listeners[name] ||= new Set()).add(fn); return () => listeners[name].delete(fn) }
   }

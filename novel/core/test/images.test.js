@@ -9,7 +9,7 @@ import { paintOnline, PictureError, SERVICES } from '../images.js'
 import { openPainter } from '../painter.js'
 import { openVn } from '../../shell/library.js'
 
-const PNG = Buffer.from('a picture')
+const PNG = Buffer.from('\x89PNG a picture', 'latin1')
 const b64 = PNG.toString('base64')
 const service = answer => {
   const sent = []
@@ -170,4 +170,15 @@ test('the settings: a key of your own per service, locked, never the bridge\'s, 
   await vn.setSettings({ pictures: { forget: 'venice' } })
   assert.deepEqual([(await now()).services.venice.key, (await now()).service], [false, 'openai'])
   vn.close()
+})
+
+test('online: a room or a genre that reads young or school is not sent either', async () => {
+  const { painter, sent } = await online(good, { adult: true })
+  painter.room({ place: 'classroom', kind: 'school classroom', look: '', genre: 'drama', time: '' })
+  painter.room({ place: 'den', kind: 'bedroom', look: 'a child\'s toys everywhere', genre: 'drama', time: '' })
+  painter.room({ place: 'pier', kind: 'pier', look: '', genre: 'high school romance', time: '' })
+  assert.equal(painter.scene({ id: 'g', person: adult, place: 'pier', genre: 'high school romance', situation: 'waiting' }) || null, null)
+  await settle()
+  assert.equal(sent.length, 0)
+  painter.stop()
 })

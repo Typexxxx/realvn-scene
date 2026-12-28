@@ -83,7 +83,11 @@ export default {
           d.shop ? button('haggle', d.haggled ? (d.haggled.cut ? `${d.haggled.cut * 100}% off today` : 'No haggling left today') : 'Haggle', () => go({ type: 'haggle' }), { disabled: !!d.haggled }) : null)),
       h('aside.shop-bag', {},
         h('div.shop-flap', {}, h('h3', {}, 'Your bag'), h('span', {}, `${d.money} ${d.coin}`)),
-        list, bag.length ? null : h('p.shop-none', {}, 'Nothing in it but lint.'))))
+        bag.length ? list : h('div.shop-empty', {},
+          h('div', {}, ['food', 'flower', 'book'].map(type => drawn({ name: '', type }, 'shop-art'))),
+          h('h4', {}, 'Room for something good'),
+          h('p', {}, d.shop ? 'Buy from the counter and it drops in here.' : 'What the story hands you lands here.'),
+          h('p', {}, 'Then use it, give it to someone, or make something of it.')))))
     const key = `${d.shop}`
     if (d.shop && !d.asked && ui.asked !== key) { ui.asked = key; act({ type: 'visit', shop: d.shop }) }
   }

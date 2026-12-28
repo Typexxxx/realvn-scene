@@ -37,6 +37,10 @@ const SENT = /ECONNRESET|EPIPE|UND_ERR_SOCKET|UND_ERR_HEADERS_TIMEOUT|UND_ERR_BO
 
 const kindOf = status => [401, 402].includes(status) ? 'key' : [408, 429, 502, 503, 504].includes(status) ? 'busy' : 'failed'
 const bytesOf = b64 => Buffer.from(String(b64).replace(/^data:[^,]*,/, ''), 'base64')
+// An error page or a note saved as .png would count as the finished picture for good.
+const isPicture = b => ['89504e47', 'ffd8ff', '47494638'].some(h => b.toString('hex', 0, 4).startsWith(h)) ||
+  b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP'
+const picture = bytes => { if (!isPicture(bytes)) throw never('The picture service sent something that is not a picture.'); return bytes }
 const shape = (w, h) => w === h ? '1:1' : w < h ? '2:3' : '3:2'
 const size = (w, h) => w === h ? '1024x1024' : w < h ? '1024x1536' : '1536x1024'
 
@@ -54,7 +58,7 @@ export async function paintOnline({ service, key, url, model }, ask, { fetch = g
     let res
     try {
       res = await fetch(address, { method: body ? 'POST' : 'GET', headers, ...body && { body: JSON.stringify(body) }, signal: signal ? AbortSignal.any([signal, limit]) : limit })
-      if (res.ok) return file ? Buffer.from(await res.arrayBuffer()) : await res.json()
+      if (res.ok) return file ? Buffer.from(await res.arrayBuffer()) : await res.json() ?? {}
     } catch (e) {
       if (paid && (res?.ok || e.name === 'TimeoutError' || SENT.test(e.cause?.code))) throw never('The picture service took the order and sent no answer.')
       throw new PictureError(e.name === 'TimeoutError' ? 'busy' : e instanceof SyntaxError ? 'failed' : 'closed', 'The picture service did not answer.')
@@ -67,9 +71,13 @@ export async function paintOnline({ service, key, url, model }, ask, { fetch = g
   // The picture is made and paid for: if fetching it fails, only the fetching is tried again. Its address is kept on `ask`.
   const link = async address => {
     ask.link = address
-    const bytes = await call(address, null, { auth: false, file: true })
+    const bytes = await call(address, null, { auth: false, file: true }).catch(e => {
+      // Whatever the link's host says, it is not about the key, and never a reason to order again.
+      if (e instanceof PictureError) Object.assign(e, { again: false, kind: e.kind === 'key' ? 'failed' : e.kind })
+      throw e
+    })
     delete ask.link
-    return bytes
+    return picture(bytes)
   }
   if (ask.link) return link(ask.link)
   const { prompt, negative, width, height } = ask
@@ -91,21 +99,21 @@ export async function paintOnline({ service, key, url, model }, ask, { fetch = g
     delete ask.job
     const first = got.output?.images?.[0]
     if (first?.type === 's3_url' && /^https?:\/\//i.test(first.data)) return link(first.data)
-    if (first?.type === 'base64') return bytesOf(first.data)
+    if (first?.type === 'base64') return picture(bytesOf(first.data))
     onJob?.()  // over, and nothing to collect
     if (waiting()) {
       await call(`${base}/cancel/${encodeURIComponent(got.id)}`, {}).catch(() => {})  // or it is paid and thrown away
-      throw new PictureError('failed', 'The picture service sent no picture.')
+      throw never('The picture service sent no picture.')
     }
   } else if (service === 'venice') {
     const got = await call(`${base}/image/generate`, { model, prompt, negative_prompt: negative, width, height, steps: 25, format: 'png', hide_watermark: true, safe_mode: !ask.adult }, { paid: true })
-    if (got.images?.[0]) return bytesOf(got.images[0])
+    if (got.images?.[0]) return picture(bytesOf(got.images[0]))
   } else {
     const got = service === 'openrouter'
       ? await call(`${base}/images`, { model, prompt, aspect_ratio: shape(width, height) }, { paid: true })
       : await call(`${base}/images/generations`, { model, prompt, n: 1, size: size(width, height) }, { paid: true })
     const first = got.data?.[0]
-    if (first?.b64_json) return bytesOf(first.b64_json)
+    if (first?.b64_json) return picture(bytesOf(first.b64_json))
     if (/^https?:\/\//i.test(first?.url || '')) return link(first.url)
   }
   throw never('The picture service sent no picture.')

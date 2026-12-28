@@ -63,7 +63,7 @@ async function readJson(file, broken) {
   const text = await inTurn(file, () => readFile(file, 'utf8')).catch(missing)
   if (text === undefined) return null
   try {
-    const value = JSON.parse(text)
+    const value = JSON.parse(text.replace(/^\ufeff/, ''))  // Notepad adds a mark
     return value && typeof value === 'object' ? value : broken
   } catch {
     return broken
@@ -77,8 +77,14 @@ export function openStore(dir) {
   const saveFile = (storyId, id) => join(savesDir(storyId), `${safe(id)}.json`)
   const settingsFile = join(dir, 'settings.json')
 
-  const story = async (id) => readJson(join(storyDir(id), 'story.json'), { id, broken: true })
-  const save = async (storyId, id) => readJson(saveFile(storyId, id), { id, broken: true })
+  // Where a file lies says what it is (a copied folder keeps the old id inside), and one without its main part is damaged.
+  const shaped = async (file, names, whole) => {
+    const broken = { id: names.id, broken: true }
+    const value = await readJson(file, broken)
+    return value && value !== broken ? (whole(value) ? { ...value, ...names } : broken) : value
+  }
+  const story = async (id) => shaped(join(storyDir(id), 'story.json'), { id }, (v) => typeof v.card?.name === 'string')
+  const save = async (storyId, id) => shaped(saveFile(storyId, id), { id, storyId }, (v) => Array.isArray(v.turns))
   const putStory = async (s) => writeJson(join(storyDir(s.id), 'story.json'), s)
 
   async function newFolder(name) {

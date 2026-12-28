@@ -74,7 +74,8 @@ function cardData(raw) {
   return isObject(raw.data) ? raw.data : fail(message)
 }
 
-const lore = (book) => list(book?.entries)
+// some tools number the entries instead of listing them
+const lore = (book) => list(isObject(book?.entries) ? Object.values(book.entries) : book?.entries)
   .filter((e) => e?.enabled !== false && str(e?.content))
   .map((e) => ({ keys: list(e.keys), text: e.content }))
 

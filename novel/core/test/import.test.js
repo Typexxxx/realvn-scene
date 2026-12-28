@@ -121,3 +121,8 @@ test('notes out of character, hidden lines and marks stay out of the story', () 
     JSON.stringify({ name: 'Mia', is_user: false, mes: 'Rain. (OOC: ok) [[game: hp -1]]' })].join('\n'))
   assert.deepEqual(turns, [{ you: '', beats: [{ text: 'She smiles. "Sit," she says.' }, { text: 'Rain.' }] }])
 })
+
+test('a lorebook whose entries are numbered keys, not a list, is kept', () => {
+  const got = readCard(bytes(JSON.stringify({ name: 'A', character_book: { entries: { 0: { keys: ['sea'], content: 'Salt.' } } } })), 'a.json')
+  assert.deepEqual(got.lore, [{ keys: ['sea'], text: 'Salt.' }])
+})

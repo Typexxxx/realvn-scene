@@ -93,7 +93,7 @@ export function messagesFor(story, save, you, extra) {
   }
   const last = [you, ...save.turns.slice(-2).map(spoken)]
   const said = last.join(' ').toLowerCase()
-  const lore = list(card.lore).filter(l => list(l.keys).some(k => k && said.includes(k.toLowerCase()))).map(l => l.text)
+  const lore = list(card.lore).filter(l => list(l.keys).some(k => k && said.includes(String(k).toLowerCase()))).map(l => l.text)
   const chapter = plan && (plan.chapters?.[save.chapter]
     ? `Current chapter: ${plan.chapters[save.chapter].title}. Goal to steer toward, without announcing it: ${plan.chapters[save.chapter].goal}${pace(story, save)}`
     : plan.chapters?.length && 'Every planned chapter is done: bring the story to a fitting close, or follow where the player leads.')

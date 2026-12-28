@@ -3,7 +3,10 @@
 .make-table{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 18px 16px;background:repeating-linear-gradient(90deg,#0000 0 137px,var(--line) 137px 141px),repeating-linear-gradient(178deg,#0000 0 13px,var(--line) 13px 15px),var(--top);box-shadow:inset 0 0 50px #0007}
 .make-table h2{font:400 38px/1.2 Gabriola,serif;background:var(--paper);padding:0 28px;rotate:-1deg;box-shadow:0 3px 6px #0006}
 .make-mat{width:100%;height:240px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(90deg,var(--check) 50%,#0000 0) 0 0/56px 100%,linear-gradient(var(--check) 50%,#0000 0) 0 0/100% 56px,var(--cloth);border:6px solid var(--cloth);box-shadow:0 8px 16px #0008;rotate:.5deg}
-.make-mat p,.make-none{background:var(--paper);padding:8px 18px}
+.make-mat p{background:var(--paper);padding:8px 18px}
+.make-none{align-self:center;width:430px;text-align:center;background:var(--paper);padding:10px 22px 16px;box-shadow:0 8px 16px #0007;rotate:-1.2deg}
+.make-none div{display:flex;justify-content:center;gap:22px}
+.make-none h3{font:400 32px/1.2 Gabriola,serif}
 .make-things{flex:1;min-height:0;width:100%;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:14px 22px;padding:8px}
 .make-room button{font:700 17px Candara,sans-serif;cursor:pointer;border:0;color:#fff6e4;background:#3b2416;padding:6px 12px;box-shadow:0 2px 0 #0008}
 .make-room button:hover{background:#8a3818}.make-room button:disabled{opacity:.6;cursor:default}

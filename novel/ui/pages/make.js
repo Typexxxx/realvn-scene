@@ -35,15 +35,17 @@ export default {
     }
     const wish = h('textarea', { value: ui.wish, maxLength: 80, rows: 2, placeholder: 'a stew, a warm scarf…', oninput: e => { ui.wish = e.target.value } })
     wish.dataset.k = 'wish'
-    const shelf = h('div.make-things', {}, d.bag.filter(i => !ui.picked.includes(i.id)).map(i => thing(i, false)))
+    const shelf = h('div.make-things', {}, d.bag.length ? d.bag.filter(i => !ui.picked.includes(i.id)).map(i => thing(i, false)) : h('div.make-none', {},
+      h('div', {}, ['egg', 'bowl', 'fruit'].map(type => drawn({ name: '', type }, 'make-art'))),
+      h('h3', {}, 'Nothing to work with yet'),
+      h('p', {}, 'Buy a few things at a shop, or let the story hand you some. Then lay them on the cloth and say what you hope to make.')))
     shelf.dataset.scroll = '1'
     const mat = ui.picked.map(id => thing(d.bag.find(i => i.id === id), true))
     redraw(el, h(`div.make-room.make-${d.setting}`, {},
       h('section.make-table', {},
         h('h2', {}, HEAD[d.setting]),
         h('div.make-mat', { ariaLabel: 'Laid out to work with' }, mat.length ? mat : h('p', {}, 'Put two to five things here.')),
-        shelf,
-        d.bag.length ? null : h('p.make-none', {}, 'Your bag is empty. Shops and the story fill it.')),
+        shelf),
       h('aside.make-side', {},
         h('form.make-slip', { onsubmit: e => { e.preventDefault(); go() } },
           h('label', {}, 'I want to make', wish),

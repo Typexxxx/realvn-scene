@@ -15,7 +15,7 @@ export function openJanitor({ dir, ledger, add, more, everyMs = 4000 }) {
   let busy = false
   const tries = new Map()
 
-  async function take(folder, known) {
+  async function take(dir, folder, known) {
     const bundle = await read(join(dir, folder, 'bundle.json'))
     if (!bundle?.id || !Array.isArray(bundle.files) || known[bundle.id]?.revision === bundle.revision) return false
     const had = known[bundle.id], now = known[bundle.id] = { ...had, revision: bundle.revision }
@@ -45,8 +45,9 @@ export function openJanitor({ dir, ledger, add, more, everyMs = 4000 }) {
     busy = true
     try {
       const known = await read(ledger) || {}
-      for (const d of await readdir(dir, { withFileTypes: true }).catch(() => []))
-        if (d.isDirectory() && await take(d.name, known)) {
+      const at = typeof dir === 'function' ? await dir() : dir
+      for (const d of await readdir(at, { withFileTypes: true }).catch(() => []))
+        if (d.isDirectory() && await take(at, d.name, known)) {
           await writeFile(ledger + '.tmp', JSON.stringify(known, null, 2))
           await rename(ledger + '.tmp', ledger)
         }

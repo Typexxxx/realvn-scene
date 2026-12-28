@@ -38,8 +38,8 @@ const SPRITE_TAGS = ({ name, age, look, gender }, outfit) => [GOOD, gender === '
 // An online service has no node to check what it paints, so what the node would look at twice is not sent at all.
 const YOUNG_SAID = /child|\bkid|little (girl|boy)|\bloli|\bshota|\bteen|school/i
 const NEVER = 'child, loli, shota, teenager, school uniform, photorealistic, photo, real person, worst quality, low quality, bad anatomy, watermark, text'
-const grown = (person, ...said) => Number(person.age) >= 18 &&
-  ![person.role, person.look, ...said].some(t => t && (YOUNG_SAID.test(t) || soundsUnderage(String(t))))
+const reads = (...said) => said.some(t => t && (YOUNG_SAID.test(t) || soundsUnderage(String(t))))
+const grown = (person, ...said) => Number(person.age) >= 18 && !reads(person.role, person.look, ...said)
 const WHO = { female: '1girl, solo, adult woman', male: '1boy, solo, adult man' }
 // The name is never sent: a card named after somebody real must not pull their likeness.
 const unnamed = (text, name, gender) => String(name || '').split(/\s+/).filter(n => n.length > 2).reduce((t, n) =>
@@ -204,9 +204,11 @@ export function openPainter({ dir, fetch = globalThis.fetch, comfy = 'http://127
       flying.add(job.file)
       try {
         const bytes = await paintOnline(online, job.order, { fetch, signal: stopping.signal, pollMs, onJob: id => note(job.file, id && { runpod: id }) })
-        await mkdir(dirname(job.file), { recursive: true })
-        await writeFile(job.file + '.tmp', bytes)
-        await rename(job.file + '.tmp', job.file)
+        try {
+          await mkdir(dirname(job.file), { recursive: true })
+          await writeFile(job.file + '.tmp', bytes)
+          await rename(job.file + '.tmp', job.file)
+        } catch (e) { throw Object.assign(e, { again: false }) }  // paid for: a full disk must not order it again and again
         return note(job.file)
       } finally { flying.delete(job.file) }
     }
@@ -338,6 +340,7 @@ export function openPainter({ dir, fetch = globalThis.fetch, comfy = 'http://127
     const sameLight = others.find(f => basename(f).startsWith(light(time)))
     if (!look && sameLight) return sameLight
     const what = [kind || place, look].filter(Boolean).join(', ')
+    if (online && reads(place, kind, look, genre)) return sameLight ?? others[0] ?? null  // the app's own painting stands in
     add({
       file, rank, type: 'room', about: { place, genre, kind, time },
       order: online && order(ROOM_TAGS(kind || place, look, time), 1216, 832, 'people, humans, '),
@@ -390,7 +393,7 @@ export function openPainter({ dir, fetch = globalThis.fetch, comfy = 'http://127
     // Safeguard (user rule): no picture of a child, or of a moment with somebody underage in it.
     if (child || person.child || Number(person.age) < 18 ||
       [person.look, person.role, place, look, situation].some(soundsUnderage)) return null
-    if (online && !grown(person, place, look, situation)) return null
+    if (online && !grown(person, place, look, genre, situation)) return null
     const { name, look: own, age, gender } = person
     const file = join(dir, 'scenes', slug(id, name, own, place, look, light(time), situation) + '.png')
     if (existsSync(file)) return file

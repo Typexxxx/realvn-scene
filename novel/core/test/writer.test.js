@@ -113,3 +113,9 @@ test('where the earlier replies have no stage direction or thought, one is asked
   assert.match(said([{ text: 'Rain.' }]), /give one spoken line a "does"/)
   assert.doesNotMatch(said([{ who: 'Mira', say: 'Hm.', does: 'leans back' }]), /give one spoken line/)
 })
+
+test('lore keys that are numbers do not stop the turn', () => {
+  const story = { card: { name: 'Mira', lore: [{ keys: [1999], text: 'The great flood.' }] }, settings: {} }
+  const sent = messagesFor(story, { game: newGame({ seed: 1, main: 'Mira' }), turns: [] }, 'What happened in 1999?')
+  assert.match(sent.at(-2).content, /The great flood/)
+})

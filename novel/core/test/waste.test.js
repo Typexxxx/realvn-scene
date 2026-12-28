@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { paintOnline } from '../images.js'
 import { openPainter } from '../painter.js'
 
-const b64 = Buffer.from('a picture').toString('base64')
+const b64 = Buffer.from('\x89PNG a picture', 'latin1').toString('base64')
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status })
 const ask = () => ({ prompt: 'a lighthouse', negative: 'blurry', width: 832, height: 1216, adult: false })
 const until = async fn => { for (let i = 0; i < 300; i++) { if (fn()) return; await new Promise(r => setTimeout(r, 10)) } assert.fail('timed out') }
@@ -94,7 +94,7 @@ test('the picture that could not be fetched is fetched again, not painted again'
     const at = shop(url => {
       if (!url.includes('files.example')) return json(first)
       if (fetched++ < 1) throw new TypeError('fetch failed')
-      return new Response('a picture')
+      return new Response(Buffer.from('\x89PNG a picture', 'latin1'))
     })
     const ready = []
     const painter = openPainter({ dir: await folder(), fetch: at.fetch, retryMs: 2, online: { service, key: 'K', url: 'abc123' }, onReady: x => ready.push(x) })
